@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - File2Link</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config/config.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f7fc;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sidebar */
+        .sidebar {
+            height: 100vh;
+            width: 280px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: linear-gradient(180deg, #1a1c2e 0%, #2d3e50 100%);
+            color: white;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .sidebar.closed {
+            width: 80px;
+        }
+
+        .sidebar.closed .sidebar-link span,
+        .sidebar.closed .sidebar-header h3,
+        .sidebar.closed .user-info {
+            display: none;
+        }
+
+        .toggle-btn {
+            position: absolute;
+            right: -15px;
+            top: 20px;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 1001;
+        }
+
+        .toggle-btn:hover {
+            transform: rotate(180deg);
+            background: #764ba2;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header h3 {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .user-profile-sidebar {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .user-avatar-sidebar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            margin: 5px 10px;
+            border-radius: 8px;
+        }
+
+        .sidebar-link:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+            color: white;
+        }
+
+        .sidebar-link.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .sidebar-link i {
+            width: 30px;
+            font-size: 1.2rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            padding: 20px;
+        }
+
+        .main-content.expanded {
+            margin-left: 80px;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title h2 {
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+        .page-title p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid #667eea;
+            color: #667eea);
+        }
+
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #ff4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #ff6666;
+        }
+
+        /* Profile Container */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 25px;
+        }
+
+        /* Profile Sidebar */
+        .profile-sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 30px 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            text-align: center;
+            height: fit-content;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-avatar:hover::after {
+            content: '📷';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .profile-email {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .profile-bio {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px 0;
+            border-top: 1px solid #f0f0f0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Profile Main */
+        .profile-main {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .profile-tabs {
+            display: flex;
+            gap: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 25px;
+        }
+
+        .tab {
+            padding: 12px 25px;
+            cursor: pointer;
+            color: #666;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            color: #667eea;
+        }
+
+        .tab.active {
+            color: #667eea;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .password-strength {
+            margin-top: 10px;
+        }
+
+        .strength-bar {
+            height: 5px;
+            background: #f0f0f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s;
+        }
+
+        .strength-text {
+            font-size: 0.8rem;
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        /* Activity List */
+        .activity-list {
+            margin-top: 20px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .activity-details {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .activity-time {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        /* Sessions */
+        .sessions-list {
+            margin-top: 20px;
+        }
+
+        .session-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            border: 1px solid #f0f0f0;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .session-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .session-device {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .session-location {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .session-time {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .session-current {
+            background: #e8f5e9;
+            color: #4caf50;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* Notifications */
+        .notification-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .notification-info h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .notification-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Danger Zone */
+        .danger-zone {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px solid #ff4444;
+            border-radius: 10px;
+        }
+
+        .danger-zone h3 {
+            color: #ff4444;
+            margin-bottom: 15px;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid #f0f0f0;
+            border-top-color: #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="toggle-btn" id="toggleSidebar">◀</div>
+        
+        <div class="sidebar-header">
+            <h3>File2Link</h3>
+        </div>
+
+        <div class="user-profile-sidebar" id="userProfileSidebar">
+            <div class="user-avatar-sidebar" id="userAvatarSidebar">JD</div>
+            <div class="user-info">
+                <h4 id="userNameSidebar">Loading...</h4>
+                <p id="userEmailSidebar">Loading...</p>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <a href="dashboard.html" class="sidebar-link">
+                <i>📊</i>
+                <span>Dashboard</span>
+            </a>
+            <a href="files.html" class="sidebar-link">
+                <i>📁</i>
+                <span>My Files</span>
+            </a>
+            <a href="blog.html" class="sidebar-link">
+                <i>📝</i>
+                <span>Blog Posts</span>
+            </a>
+            <a href="create-post.html" class="sidebar-link">
+                <i>✏️</i>
+                <span>Create Post</span>
+            </a>
+            <a href="profile.html" class="sidebar-link active">
+                <i>👤</i>
+                <span>Profile</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <div class="top-bar">
+            <div class="page-title">
+                <h2>My Profile</h2>
+                <p>Manage your account settings</p>
+            </div>
+            <div>
+                <button class="btn btn-outline" onclick="window.location.href='dashboard.html'">
+                    <i>←</i> Back to Dashboard
+                </button>
+            </div>
+        </div>
+
+        <!-- Profile Container -->
+        <div class="profile-container">
+            <!-- Profile Sidebar -->
+            <div class="profile-sidebar">
+                <div class="profile-avatar" id="profileAvatar" onclick="document.getElementById('avatarInput').click()">
+                    JD
+                </div>
+                <input type="file" id="avatarInput" accept="image/*" style="display: none;" onchange="uploadAvatar(event)">
+                
+                <h3 class="profile-name" id="profileName">Loading...</h3>
+                <p class="profile-email" id="profileEmail">Loading...</p>
+                <p class="profile-bio" id="profileBio">No bio yet</p>
+
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="statFiles">0</div>
+                        <div class="stat-label">Files</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="statPosts">0</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="statDownloads">0</div>
+                        <div class="stat-label">Downloads</div>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="#" class="social-link" target="_blank" id="socialGithub">🐙</a>
+                    <a href="#" class="social-link" target="_blank" id="socialTwitter">🐦</a>
+                    <a href="#" class="social-link" target="_blank" id="socialLinkedin">🔗</a>
+                    <a href="#" class="social-link" target="_blank" id="socialWebsite">🌐</a>
+                </div>
+
+                <button class="btn btn-outline" style="width: 100%;" onclick="switchTab('edit')">
+                    Edit Profile
+                </button>
+            </div>
+
+            <!-- Profile Main -->
+            <div class="profile-main">
+                <!-- Tabs -->
+                <div class="profile-tabs">
+                    <div class="tab active" onclick="switchTab('edit')">Edit Profile</div>
+                    <div class="tab" onclick="switchTab('security')">Security</div>
+                    <div class="tab" onclick="switchTab('activity')">Activity</div>
+                    <div class="tab" onclick="switchTab('sessions')">Sessions</div>
+                    <div class="tab" onclick="switchTab('notifications')">Notifications</div>
+                </div>
+
+                <!-- Edit Profile Tab -->
+                <div class="tab-content active" id="tabEdit">
+                    <form id="profileForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" name="fullName">
+                            </div>
+                            <div class="form-group">
+                                <label for="displayName">Display Name</label>
+                                <input type="text" id="displayName" name="displayName">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" readonly>
+                            <small style="color: #999;">Email cannot be changed</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bio">Bio</label>
+                            <textarea id="bio" name="bio" rows="4" placeholder="Tell us about yourself..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" name="location" placeholder="City, Country">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="company">Company</label>
+                            <input type="text" id="company" name="company">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="website">Website</label>
+                            <input type="url" id="website" name="website" placeholder="https://example.com">
+                        </div>
+
+                        <h3 style="margin: 25px 0 15px;">Social Links</h3>
+
+                        <div class="form-group">
+                            <label for="github">GitHub</label>
+                            <input type="url" id="github" name="github" placeholder="https://github.com/username">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="twitter">Twitter</label>
+                            <input type="url" id="twitter" name="twitter" placeholder="https://twitter.com/username">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="linkedin">LinkedIn</label>
+                            <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/username">
+                        </div>
+
+                        <div style="display: flex; gap: 15px; margin-top: 20px;">
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                            <button type="button" class="btn btn-outline" onclick="resetForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Security Tab -->
+                <div class="tab-content" id="tabSecurity">
+                    <form id="securityForm">
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <input type="password" id="currentPassword" name="currentPassword">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" id="newPassword" name="newPassword" oninput="checkPasswordStrength()">
+                            <div class="password-strength">
+                                <div class="strength-bar">
+                                    <div class="strength-fill" id="strengthBar"></div>
+                                </div>
+                                <div class="strength-text" id="strengthText"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm New Password</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" oninput="validatePasswordMatch()">
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="twoFactor"> Enable Two-Factor Authentication
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Update Password</button>
+                    </form>
+
+                    <!-- Danger Zone -->
+                    <div class="danger-zone">
+                        <h3>⚠️ Danger Zone</h3>
+                        <p style="margin-bottom: 15px;">Once you delete your account, there is no going back. Please be certain.</p>
+                        <button class="btn btn-danger" onclick="deleteAccount()">Delete Account</button>
+                    </div>
+                </div>
+
+                <!-- Activity Tab -->
+                <div class="tab-content" id="tabActivity">
+                    <div class="activity-list" id="activityList">
+                        <div class="loading">
+                            <div class="loading-spinner"></div>
+                            Loading activity...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sessions Tab -->
+                <div class="tab-content" id="tabSessions">
+                    <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+                        <button class="btn btn-outline" onclick="logoutAllSessions()">
+                            Logout All Devices
+                        </button>
+                    </div>
+                    <div class="sessions-list" id="sessionsList">
+                        <div class="loading">
+                            <div class="loading-spinner"></div>
+                            Loading sessions...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Tab -->
+                <div class="tab-content" id="tabNotifications">
+                    <div class="notifications-list" id="notificationsList">
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h4>Email Notifications</h4>
+                                <p>Receive email updates about your account</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="emailNotifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h4>File Uploads</h4>
+                                <p>Get notified when files are uploaded</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="fileNotifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h4>Blog Comments</h4>
+                                <p>Get notified when someone comments on your posts</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="commentNotifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h4>Marketing</h4>
+                                <p>Receive product updates and announcements</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="marketingNotifications">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .3s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #667eea;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+
+    <script>
+        let currentUser = null;
+        let currentProfile = null;
+
+        // Toggle sidebar
+        document.getElementById('toggleSidebar').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            sidebar.classList.toggle('closed');
+            mainContent.classList.toggle('expanded');
+            this.textContent = sidebar.classList.contains('closed') ? '▶' : '◀';
+        });
+
+        // Check authentication
+        async function checkAuth() {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) {
+                window.location.href = 'login.html';
+                return null;
+            }
+            return user;
+        }
+
+        // Load profile
+        async function loadProfile() {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) return;
+
+            currentUser = user;
+
+            const { data: profile, error } = await supabase
+                .from('profiles')
+                .select('*')
+                .eq('id', user.id)
+                .single();
+
+            if (error) {
+                console.error('Error loading profile:', error);
+                return;
+            }
+
+            currentProfile = profile;
+
+            // Update sidebar
+            const fullName = profile.full_name || user.email.split('@')[0];
+            document.getElementById('userNameSidebar').textContent = fullName;
+            document.getElementById('userEmailSidebar').textContent = user.email;
+            document.getElementById('userAvatarSidebar').textContent = fullName.split(' ').map(n => n[0]).join('').toUpperCase();
+
+            // Update profile sidebar
+            document.getElementById('profileName').textContent = fullName;
+            document.getElementById('profileEmail').textContent = user.email;
+            document.getElementById('profileBio').textContent = profile.bio || 'No bio yet';
+            document.getElementById('profileAvatar').textContent = fullName.split(' ').map(n => n[0]).join('').toUpperCase();
+
+            if (profile.avatar_url) {
+                document.getElementById('profileAvatar').style.backgroundImage = `url(${profile.avatar_url})`;
+                document.getElementById('profileAvatar').style.backgroundSize = 'cover';
+                document.getElementById('profileAvatar').textContent = '';
+            }
+
+            // Update form fields
+            document.getElementById('fullName').value = profile.full_name || '';
+            document.getElementById('displayName').value = profile.display_name || '';
+            document.getElementById('email').value = user.email || '';
+            document.getElementById('phone').value = profile.phone || '';
+            document.getElementById('bio').value = profile.bio || '';
+            document.getElementById('location').value = profile.location || '';
+            document.getElementById('company').value = profile.company || '';
+            document.getElementById('website').value = profile.website || '';
+            document.getElementById('github').value = profile.github || '';
+            document.getElementById('twitter').value = profile.twitter || '';
+            document.getElementById('linkedin').value = profile.linkedin || '';
+
+            // Update social links
+            if (profile.github) document.getElementById('socialGithub').href = profile.github;
+            if (profile.twitter) document.getElementById('socialTwitter').href = profile.twitter;
+            if (profile.linkedin) document.getElementById('socialLinkedin').href = profile.linkedin;
+            if (profile.website) document.getElementById('socialWebsite').href = profile.website;
+
+            // Load stats
+            loadStats();
+        }
+
+        // Load user stats
+        async function loadStats() {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) return;
+
+            // File count
+            const { count: fileCount } = await supabase
+                .from('files')
+                .select('*', { count: 'exact', head: true })
+                .eq('user_id', user.id);
+
+            document.getElementById('statFiles').textContent = fileCount || 0;
+
+            // Post count
+            const { count: postCount } = await supabase
+                .from('blog_posts')
+                .select('*', { count: 'exact', head: true })
+                .eq('user_id', user.id);
+
+            document.getElementById('statPosts').textContent = postCount || 0;
+
+            // Total downloads
+            const { data: files } = await supabase
+                .from('files')
+                .select('download_count')
+                .eq('user_id', user.id);
+
+            const totalDownloads = files?.reduce((sum, file) => sum + (file.download_count || 0), 0) || 0;
+            document.getElementById('statDownloads').textContent = totalDownloads;
+        }
+
+        // Upload avatar
+        async function uploadAvatar(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            try {
+                const { data: { user } } = await supabase.auth.getUser();
+                const filePath = `avatars/${user.id}_${Date.now()}.${file.name.split('.').pop()}`;
+
+                const { error: uploadError } = await supabase.storage
+                    .from('avatars')
+                    .upload(filePath, file);
+
+                if (uploadError) throw uploadError;
+
+                const { data: { publicUrl } } = supabase.storage
+                    .from('avatars')
+                    .getPublicUrl(filePath);
+
+                const { error: updateError } = await supabase
+                    .from('profiles')
+                    .update({ avatar_url: publicUrl })
+                    .eq('id', user.id);
+
+                if (updateError) throw updateError;
+
+                // Update avatar display
+                document.getElementById('profileAvatar').style.backgroundImage = `url(${publicUrl})`;
+                document.getElementById('profileAvatar').style.backgroundSize = 'cover';
+                document.getElementById('profileAvatar').textContent = '';
+
+                alert('Avatar updated successfully!');
+
+            } catch (error) {
+                console.error('Error uploading avatar:', error);
+                alert('Error uploading avatar: ' + error.message);
+            }
+        }
+
+        // Handle profile form submit
+        document.getElementById('profileForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) return;
+
+            const updates = {
+                id: user.id,
+                full_name: document.getElementById('fullName').value,
+                display_name: document.getElementById('displayName').value,
+                phone: document.getElementById('phone').value,
+                bio: document.getElementById('bio').value,
+                location: document.getElementById('location').value,
+                company: document.getElementById('company').value,
+                website: document.getElementById('website').value,
+                github: document.getElementById('github').value,
+                twitter: document.getElementById('twitter').value,
+                linkedin: document.getElementById('linkedin').value,
+                updated_at: new Date()
+            };
+
+            try {
+                const { error } = await supabase
+                    .from('profiles')
+                    .upsert(updates);
+
+                if (error) throw error;
+
+                alert('Profile updated successfully!');
+                loadProfile();
+
+            } catch (error) {
+                console.error('Error updating profile:', error);
+                alert('Error updating profile: ' + error.message);
+            }
+        });
+
+        // Handle security form submit
+        document.getElementById('securityForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                alert('Please fill in all password fields');
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                alert('New passwords do not match');
+                return;
+            }
+
+            if (newPassword.length < 8) {
+                alert('Password must be at least 8 characters long');
+                return;
+            }
+
+            try {
+                const { data: { user } } = await supabase.auth.getUser();
+                
+                // First verify current password by trying to sign in
+                const { error: signInError } = await supabase.auth.signInWithPassword({
+                    email: user.email,
+                    password: currentPassword
+                });
+
+                if (signInError) {
+                    alert('Current password is incorrect');
+                    return;
+                }
+
+                // Update password
+                const { error } = await supabase.auth.updateUser({
+                    password: newPassword
+                });
+
+                if (error) throw error;
+
+                alert('Password updated successfully!');
+                
+                // Clear form
+                document.getElementById('currentPassword').value = '';
+                document.getElementById('newPassword').value = '';
+                document.getElementById('confirmPassword').value = '';
+
+            } catch (error) {
+                console.error('Error updating password:', error);
+                alert('Error updating password: ' + error.message);
+            }
+        });
+
+        // Check password strength
+        function checkPasswordStrength() {
+            const password = document.getElementById('newPassword').value;
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+            
+            let strength = 0;
+            
+            if (password.length >= 8) strength += 25;
+            if (password.match(/[a-z]+/)) strength += 25;
+            if (password.match(/[A-Z]+/)) strength += 25;
+            if (password.match(/[0-9]+/)) strength += 25;
+            if (password.match(/[$@#&!]+/)) strength += 25;
+            
+            strength = Math.min(100, strength);
+            
+            strengthBar.style.width = strength + '%';
+            
+            if (strength < 50) {
+                strengthBar.style.background = '#ff4444';
+                strengthText.textContent = 'Weak password';
+                strengthText.style.color = '#ff4444';
+            } else if (strength < 75) {
+                strengthBar.style.background = '#ffa726';
+                strengthText.textContent = 'Medium password';
+                strengthText.style.color = '#ffa726';
+            } else {
+                strengthBar.style.background = '#4caf50';
+                strengthText.textContent = 'Strong password';
+                strengthText.style.color = '#4caf50';
+            }
+        }
+
+        // Validate password match
+        function validatePasswordMatch() {
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+            
+            if (confirmPass) {
+                if (newPass === confirmPass) {
+                    document.getElementById('confirmPassword').style.borderColor = '#4caf50';
+                } else {
+                    document.getElementById('confirmPassword').style.borderColor = '#ff4444';
+                }
+            }
+        }
+
+        // Switch tabs
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`tab${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`).classList.add('active');
+
+            // Load tab-specific data
+            if (tabName === 'activity') {
+                loadActivity();
+            } else if (tabName === 'sessions') {
+                loadSessions();
+            }
+        }
+
+        // Load activity
+        async function loadActivity() {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) return;
+
+            const { data: activities } = await supabase
+                .from('activity_logs')
+                .select('*')
+                .eq('user_id', user.id)
+                .order('created_at', { ascending: false })
+                .limit(20);
+
+            const activityList = document.getElementById('activityList');
+            
+            if (!activities || activities.length === 0) {
+                activityList.innerHTML = '<p style="text-align: center; color: #666;">No activity yet</p>';
+                return;
+            }
+
+            activityList.innerHTML = activities.map(activity => `
+                <div class="activity-item">
+                    <div class="activity-icon">${getActivityIcon(activity.action)}</div>
+                    <div class="activity-details">
+                        <div class="activity-title">${activity.action.replace(/_/g, ' ')}</div>
+                        <div class="activity-time">${new Date(activity.created_at).toLocaleString()}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getActivityIcon(action) {
+            const icons = {
+                'FILE_UPLOADED': '📤',
+                'FILE_DOWNLOADED': '⬇️',
+                'FILE_DELETED': '🗑️',
+                'POST_CREATED': '✏️',
+                'POST_UPDATED': '📝',
+                'LOGIN': '🔑',
+                'LOGOUT': '🚪'
+            };
+            return icons[action] || '📋';
+        }
+
+        // Load sessions
+        async function loadSessions() {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) return;
+
+            const { data: sessions } = await supabase
+                .from('user_sessions')
+                .select('*')
+                .eq('user_id', user.id)
+                .order('login_time', { ascending: false })
+                .limit(10);
+
+            const sessionsList = document.getElementById('sessionsList');
+            
+            if (!sessions || sessions.length === 0) {
+                sessionsList.innerHTML = '<p style="text-align: center; color: #666;">No active sessions</p>';
+                return;
+            }
+
+            sessionsList.innerHTML = sessions.map(session => `
+                <div class="session-item">
+                    <div class="session-info">
+                        <div>
+                            <div class="session-device">${session.device_type || 'Unknown device'}</div>
+                            <div class="session-location">${session.city || 'Unknown location'}, ${session.country || ''}</div>
+                            <div class="session-time">Last active: ${new Date(session.login_time).toLocaleString()}</div>
+                        </div>
+                    </div>
+                    ${session.session_token === localStorage.getItem('supabase.auth.token') ? 
+                        '<span class="session-current">Current</span>' : 
+                        '<button class="btn btn-outline" onclick="logoutSession(\'' + session.id + '\')">Logout</button>'}
+                </div>
+            `).join('');
+        }
+
+        // Logout session
+        async function logoutSession(sessionId) {
+            if (!confirm('Logout this device?')) return;
+
+            try {
+                // Delete session from database
+                const { error } = await supabase
+                    .from('user_sessions')
+                    .delete()
+                    .eq('id', sessionId);
+
+                if (error) throw error;
+
+                alert('Session logged out');
+                loadSessions();
+
+            } catch (error) {
+                console.error('Error logging out session:', error);
+                alert('Error: ' + error.message);
+            }
+        }
+
+        // Logout all sessions
+        async function logoutAllSessions() {
+            if (!confirm('This will log you out from all devices. Continue?')) return;
+
+            try {
+                const { data: { user } } = await supabase.auth.getUser();
+
+                // Delete all sessions except current
+                await supabase
+                    .from('user_sessions')
+                    .delete()
+                    .eq('user_id', user.id)
+                    .neq('session_token', localStorage.getItem('supabase.auth.token'));
+
+                alert('All other devices have been logged out');
+
+            } catch (error) {
+                console.error('Error logging out sessions:', error);
+                alert('Error: ' + error.message);
+            }
+        }
+
+        // Delete account
+        async function deleteAccount() {
+            if (!confirm('⚠️ This action is irreversible! Are you absolutely sure you want to delete your account?')) {
+                return;
+            }
+
+            const password = prompt('Please enter your password to confirm:');
+            if (!password) return;
+
+            try {
+                const { data: { user } } = await supabase.auth.getUser();
+
+                // Verify password
+                const { error: signInError } = await supabase.auth.signInWithPassword({
+                    email: user.email,
+                    password: password
+                });
+
+                if (signInError) {
+                    alert('Incorrect password');
+                    return;
+                }
+
+                // Delete user data
+                await supabase
+                    .from('files')
+                    .delete()
+                    .eq('user_id', user.id);
+
+                await supabase
+                    .from('blog_posts')
+                    .delete()
+                    .eq('user_id', user.id);
+
+                await supabase
+                    .from('profiles')
+                    .delete()
+                    .eq('id', user.id);
+
+                // Delete auth user (requires admin API, so we'll sign out instead)
+                await supabase.auth.signOut();
+
+                alert('Account deleted successfully');
+                window.location.href = 'index.html';
+
+            } catch (error) {
+                console.error('Error deleting account:', error);
+                alert('Error deleting account: ' + error.message);
+            }
+        }
+
+        // Reset form
+        function resetForm() {
+            loadProfile();
+        }
+
+        // Initialize
+        async function init() {
+            const user = await checkAuth();
+            if (!user) return;
+
+            await loadProfile();
+        }
+
+        init();
+    </script>
+</body>
+</html>

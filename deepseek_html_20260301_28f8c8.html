@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - File2Link</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../config/config.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f7fc;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Sidebar */
+        .sidebar {
+            height: 100vh;
+            width: 280px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: linear-gradient(180deg, #1a1c2e 0%, #2d3e50 100%);
+            color: white;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .sidebar.closed {
+            width: 80px;
+        }
+
+        .sidebar.closed .sidebar-link span,
+        .sidebar.closed .sidebar-header h3,
+        .sidebar.closed .user-info {
+            display: none;
+        }
+
+        .sidebar.closed .sidebar-header {
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .toggle-btn {
+            position: absolute;
+            right: -15px;
+            top: 20px;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 1001;
+        }
+
+        .toggle-btn:hover {
+            transform: rotate(180deg);
+            background: #764ba2;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .sidebar-header h3 {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .admin-badge {
+            background: rgba(255,215,0,0.2);
+            color: gold;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .user-profile {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 25px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            margin: 5px 10px;
+            border-radius: 10px;
+            animation: slideIn 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .sidebar-link:nth-child(1) { animation-delay: 0.1s; }
+        .sidebar-link:nth-child(2) { animation-delay: 0.2s; }
+        .sidebar-link:nth-child(3) { animation-delay: 0.3s; }
+        .sidebar-link:nth-child(4) { animation-delay: 0.4s; }
+        .sidebar-link:nth-child(5) { animation-delay: 0.5s; }
+        .sidebar-link:nth-child(6) { animation-delay: 0.6s; }
+        .sidebar-link:nth-child(7) { animation-delay: 0.7s; }
+
+        .sidebar-link:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(10px);
+            color: white;
+        }
+
+        .sidebar-link.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .sidebar-link i {
+            width: 30px;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-link span {
+            margin-left: 15px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            padding: 20px;
+        }
+
+        .main-content.expanded {
+            margin-left: 80px;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: white;
+            padding: 15px 30px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .page-title h2 {
+            color: #333;
+            font-size: 1.8rem;
+        }
+
+        .page-title p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid #667eea;
+            color: #667eea;
+        }
+
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #ff4444;
+            color: white;
+        }
+
+        .notification-badge {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notification-badge i {
+            font-size: 1.3rem;
+            color: #666;
+        }
+
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4444;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease-out;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon i {
+            font-size: 1.5rem;
+            color: #667eea;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .stat-change {
+            margin-top: 10px;
+            font-size: 0.8rem;
+        }
+
+        .stat-change.positive {
+            color: #4caf50;
+        }
+
+        .stat-change.negative {
+            color: #ff4444;
+        }
+
+        /* Charts Row */
+        .charts-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-header h3 {
+            color: #333;
+        }
+
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .action-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #f0f0f0;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+
+        .action-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .action-title {
+            font-weight: 500;
+            color: #333;
+        }
+
+        /* Recent Activity */
+        .recent-activity {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h3 {
+            color: #333;
+        }
+
+        .view-all {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .activity-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.3s;
+        }
+
+        .activity-item:hover {
+            background: #f8f9fa;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .activity-details {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .activity-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .activity-user {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .activity-time {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Tables */
+        .data-table {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .table-header h3 {
+            color: #333;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px 10px;
+            color: #666;
+            font-weight: 500;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        td {
+            padding: 15px 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .user-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar-small {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .role-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .role-badge.user {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .role-badge.admin {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .role-badge.super-admin {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-badge.active {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+
+        .status-badge.inactive {
+            background: #ffebee;
+            color: #ff4444;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: #667eea;
+            cursor: pointer;
+            margin: 0 5px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            color: #764ba2;
+            transform: scale(1.1);
+        }
+
+        .action-btn.delete:hover {
+            color: #ff4444;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .modal-header h3 {
+            color: #333;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid #f0f0f0;
+            border-top-color: #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .charts-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="toggle-btn" id="toggleSidebar">◀</div>
+        
+        <div class="sidebar-header">
+            <h3>File2Link</h3>
+            <div class="admin-badge">👑 Admin Panel</div>
+        </div>
+
+        <div class="user-profile" id="userProfile">
+            <div class="user-avatar" id="userAvatar">AD</div>
+            <div class="user-info">
+                <h4 id="userName">Loading...</h4>
+                <p id="userRole">Admin</p>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <a href="dashboard.html" class="sidebar-link active">
+                <i>📊</i>
+                <span>Dashboard</span>
+            </a>
+            <a href="users.html" class="sidebar-link">
+                <i>👥</i>
+                <span>Users</span>
+            </a>
+            <a href="files.html" class="sidebar-link">
+                <i>📁</i>
+                <span>Files</span>
+            </a>
+            <a href="posts.html" class="sidebar-link">
+                <i>📝</i>
+                <span>Blog Posts</span>
+            </a>
+            <a href="reports.html" class="sidebar-link">
+                <i>📋</i>
+                <span>Reports</span>
+            </a>
+            <a href="analytics.html" class="sidebar-link">
+                <i>📈</i>
+                <span>Analytics</span>
+            </a>
+            <a href="../dashboard.html" class="sidebar-link">
+                <i>👤</i>
+                <span>Back to User</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <div class="top-bar">
+            <div class="page-title">
+                <h2>Admin Dashboard</h2>
+                <p>Welcome back, <span id="welcomeName">Admin</span>!</p>
+            </div>
+            <div class="admin-actions">
+                <div class="notification-badge">
+                    <i>🔔</i>
+                    <span class="badge" id="notificationCount">0</span>
+                </div>
+                <button class="btn btn-outline" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid" id="statsContainer">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-value" id="totalUsers">-</div>
+                <div class="stat-label">Total Users</div>
+                <div class="stat-change positive" id="userGrowth">+12% this week</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📁</div>
+                <div class="stat-value" id="totalFiles">-</div>
+                <div class="stat-label">Total Files</div>
+                <div class="stat-change positive" id="fileGrowth">+8% this week</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📝</div>
+                <div class="stat-value" id="totalPosts">-</div>
+                <div class="stat-label">Blog Posts</div>
+                <div class="stat-change" id="postGrowth">+15% this week</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💾</div>
+                <div class="stat-value" id="totalStorage">-</div>
+                <div class="stat-label">Storage Used</div>
+                <div class="stat-change" id="storageGrowth">of 1 TB</div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-row">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>User Growth</h3>
+                    <select id="userChartPeriod" onchange="updateUserChart()">
+                        <option value="week">Last 7 days</option>
+                        <option value="month">Last 30 days</option>
+                        <option value="year">Last year</option>
+                    </select>
+                </div>
+                <div class="chart-container">
+                    <canvas id="userChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Activity</h3>
+                    <select id="activityChartPeriod" onchange="updateActivityChart()">
+                        <option value="week">Last 7 days</option>
+                        <option value="month">Last 30 days</option>
+                    </select>
+                </div>
+                <div class="chart-container">
+                    <canvas id="activityChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <div class="action-card" onclick="window.location.href='users.html?action=new'">
+                <div class="action-icon">👤+</div>
+                <div class="action-title">Add User</div>
+            </div>
+            <div class="action-card" onclick="window.location.href='files.html'">
+                <div class="action-icon">📁</div>
+                <div class="action-title">Manage Files</div>
+            </div>
+            <div class="action-card" onclick="window.location.href='posts.html'">
+                <div class="action-icon">📝</div>
+                <div class="action-title">Manage Posts</div>
+            </div>
+            <div class="action-card" onclick="generateReport()">
+                <div class="action-icon">📊</div>
+                <div class="action-title">Generate Report</div>
+            </div>
+            <div class="action-card" onclick="window.location.href='analytics.html'">
+                <div class="action-icon">📈</div>
+                <div class="action-title">Analytics</div>
+            </div>
+            <div class="action-card" onclick="window.location.href='settings.html'">
+                <div class="action-icon">⚙️</div>
+                <div class="action-title">Settings</div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="recent-activity">
+            <div class="section-header">
+                <h3>Recent Activity</h3>
+                <a href="#" class="view-all" onclick="loadAllActivity()">View All →</a>
+            </div>
+            <div class="activity-list" id="activityList">
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    Loading activity...
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Users Table -->
+        <div class="data-table">
+            <div class="table-header">
+                <h3>Recent Users</h3>
+                <div class="table-actions">
+                    <button class="btn btn-outline" onclick="window.location.href='users.html'">View All</button>
+                    <button class="btn btn-primary" onclick="openUserModal()">Add User</button>
+                </div>
+            </div>
+            <table id="recentUsersTable">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Joined</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="recentUsersBody">
+                    <tr>
+                        <td colspan="6" class="loading">
+                            <div class="loading-spinner"></div>
+                            Loading users...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Recent Files Table -->
+        <div class="data-table">
+            <div class="table-header">
+                <h3>Recent Files</h3>
+                <div class="table-actions">
+                    <button class="btn btn-outline" onclick="window.location.href='files.html'">View All</button>
+                </div>
+            </div>
+            <table id="recentFilesTable">
+                <thead>
+                    <tr>
+                        <th>File</th>
+                        <th>Owner</th>
+                        <th>Size</th>
+                        <th>Downloads</th>
+                        <th>Uploaded</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="recentFilesBody">
+                    <tr>
+                        <td colspan="6" class="loading">
+                            <div class="loading-spinner"></div>
+                            Loading files...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- User Modal -->
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New User</h3>
+                <button class="close-btn" onclick="closeUserModal()">&times;</button>
+            </div>
+            <form id="userForm">
+                <div class="form-group">
+                    <label for="userEmail">Email</label>
+                    <input type="email" id="userEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="userFullName">Full Name</label>
+                    <input type="text" id="userFullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="userPassword">Password</label>
+                    <input type="password" id="userPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="userRole">Role</label>
+                    <select id="userRole">
+                        <option value="1">User</option>
+                        <option value="2">Admin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let userChart, activityChart;
+        let currentUser = null;
+        let currentUserRole = null;
+
+        // Toggle sidebar
+        document.getElementById('toggleSidebar').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            sidebar.classList.toggle('closed');
+            mainContent.classList.toggle('expanded');
+            this.textContent = sidebar.classList.contains('closed') ? '▶' : '◀';
+        });
+
+        // Check authentication and admin role
+        async function checkAuth() {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) {
+                window.location.href = '../login.html';
+                return null;
+            }
+
+            // Check if user is admin
+            const { data: profile } = await supabase
+                .from('profiles')
+                .select('role')
+                .eq('id', user.id)
+                .single();
+
+            if (!profile || profile.role < 2) {
+                window.location.href = '../dashboard.html';
+                return null;
+            }
+
+            currentUserRole = profile.role;
+            return user;
+        }
+
+        // Load user profile
+        async function loadUserProfile() {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) return;
+
+            currentUser = user;
+
+            const { data: profile } = await supabase
+                .from('profiles')
+                .select('*')
+                .eq('id', user.id)
+                .single();
+
+            if (profile) {
+                const fullName = profile.full_name || user.email.split('@')[0];
+                document.getElementById('userName').textContent = fullName;
+                document.getElementById('welcomeName').textContent = fullName.split(' ')[0];
+                document.getElementById('userRole').textContent = profile.role === 3 ? 'Super Admin' : 'Admin';
+                
+                const initials = fullName.split(' ').map(n => n[0]).join('').toUpperCase();
+                document.getElementById('userAvatar').textContent = initials;
+            }
+        }
+
+        // Load stats
+        async function loadStats() {
+            // Total users
+            const { count: totalUsers } = await supabase
+                .from('profiles')
+                .select('*', { count: 'exact', head: true });
+
+            document.getElementById('totalUsers').textContent = totalUsers || 0;
+
+            // Total files
+            const { count: totalFiles } = await supabase
+                .from('files')
+                .select('*', { count: 'exact', head: true });
+
+            document.getElementById('totalFiles').textContent = totalFiles || 0;
+
+            // Total posts
+            const { count: totalPosts } = await supabase
+                .from('blog_posts')
+                .select('*', { count: 'exact', head: true })
+                .eq('status', 'published');
+
+            document.getElementById('totalPosts').textContent = totalPosts || 0;
+
+            // Total storage
+            const { data: files } = await supabase
+                .from('files')
+                .select('file_size');
+
+            const totalStorage = files?.reduce((sum, file) => sum + (file.file_size || 0), 0) || 0;
+            document.getElementById('totalStorage').textContent = Helpers.formatFileSize(totalStorage);
+        }
+
+        // Load recent users
+        async function loadRecentUsers() {
+            const { data: users, error } = await supabase
+                .from('profiles')
+                .select('*')
+                .order('created_at', { ascending: false })
+                .limit(5);
+
+            const tbody = document.getElementById('recentUsersBody');
+            
+            if (!users || users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 30px;">No users found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = users.map(user => `
+                <tr>
+                    <td>
+                        <div class="user-cell">
+                            <div class="user-avatar-small">${(user.full_name || 'U')[0]}</div>
+                            <span>${user.full_name || 'Unknown'}</span>
+                        </div>
+                    </td>
+                    <td>${user.email}</td>
+                    <td>
+                        <span class="role-badge ${getRoleClass(user.role)}">
+                            ${getRoleName(user.role)}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="status-badge ${user.email_verified ? 'active' : 'inactive'}">
+                            ${user.email_verified ? 'Active' : 'Pending'}
+                        </span>
+                    </td>
+                    <td>${new Date(user.created_at).toLocaleDateString()}</td>
+                    <td>
+                        <button class="action-btn" onclick="editUser('${user.id}')" title="Edit">✏️</button>
+                        <button class="action-btn" onclick="viewUser('${user.id}')" title="View">👁️</button>
+                        ${currentUserRole >= 3 ? `
+                            <button class="action-btn delete" onclick="deleteUser('${user.id}')" title="Delete">🗑️</button>
+                        ` : ''}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function getRoleClass(role) {
+            switch(role) {
+                case 1: return 'user';
+                case 2: return 'admin';
+                case 3: return 'super-admin';
+                default: return 'user';
+            }
+        }
+
+        function getRoleName(role) {
+            switch(role) {
+                case 1: return 'User';
+                case 2: return 'Admin';
+                case 3: return 'Super Admin';
+                default: return 'Unknown';
+            }
+        }
+
+        // Load recent files
+        async function loadRecentFiles() {
+            const { data: files, error } = await supabase
+                .from('files')
+                .select(`
+                    *,
+                    profiles:user_id (
+                        full_name,
+                        email
+                    )
+                `)
+                .order('created_at', { ascending: false })
+                .limit(5);
+
+            const tbody = document.getElementById('recentFilesBody');
+            
+            if (!files || files.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 30px;">No files found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = files.map(file => `
+                <tr>
+                    <td>
+                        <div class="user-cell">
+                            <span>${file.file_name}</span>
+                        </div>
+                    </td>
+                    <td>${file.profiles?.full_name || file.profiles?.email || 'Unknown'}</td>
+                    <td>${Helpers.formatFileSize(file.file_size)}</td>
+                    <td>${file.download_count || 0}</td>
+                    <td>${new Date(file.created_at).toLocaleDateString()}</td>
+                    <td>
+                        <button class="action-btn" onclick="viewFile('${file.id}')" title="View">👁️</button>
+                        <button class="action-btn delete" onclick="deleteFile('${file.id}')" title="Delete">🗑️</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Load activity
+        async function loadActivity() {
+            const { data: activities, error } = await supabase
+                .from('activity_logs')
+                .select(`
+                    *,
+                    profiles:user_id (
+                        full_name,
+                        email
+                    )
+                `)
+                .order('created_at', { ascending: false })
+                .limit(10);
+
+            const activityList = document.getElementById('activityList');
+            
+            if (!activities || activities.length === 0) {
+                activityList.innerHTML = '<p style="text-align: center; padding: 30px;">No activity found</p>';
+                return;
+            }
+
+            activityList.innerHTML = activities.map(activity => `
+                <div class="activity-item">
+                    <div class="activity-icon">${getActivityIcon(activity.action)}</div>
+                    <div class="activity-details">
+                        <div class="activity-title">${activity.action.replace(/_/g, ' ')}</div>
+                        <div class="activity-meta">
+                            <span class="activity-user">
+                                <i>👤</i> ${activity.profiles?.full_name || 'System'}
+                            </span>
+                            <span class="activity-time">
+                                <i>⏰</i> ${timeAgo(activity.created_at)}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getActivityIcon(action) {
+            const icons = {
+                'USER_REGISTERED': '🎉',
+                'FILE_UPLOADED': '📤',
+                'FILE_DOWNLOADED': '⬇️',
+                'FILE_DELETED': '🗑️',
+                'POST_CREATED': '✏️',
+                'POST_PUBLISHED': '📢',
+                'LOGIN': '🔑',
+                'LOGOUT': '🚪'
+            };
+            return icons[action] || '📋';
+        }
+
+        function timeAgo(date) {
+            const seconds = Math.floor((new Date() - new Date(date)) / 1000);
+            
+            let interval = seconds / 31536000;
+            if (interval > 1) return Math.floor(interval) + ' years ago';
+            
+            interval = seconds / 2592000;
+            if (interval > 1) return Math.floor(interval) + ' months ago';
+            
+            interval = seconds / 86400;
+            if (interval > 1) return Math.floor(interval) + ' days ago';
+            
+            interval = seconds / 3600;
+            if (interval > 1) return Math.floor(interval) + ' hours ago';
+            
+            interval = seconds / 60;
+            if (interval > 1) return Math.floor(interval) + ' minutes ago';
+            
+            return Math.floor(seconds) + ' seconds ago';
+        }
+
+        // Initialize charts
+        async function initCharts() {
+            // User growth chart
+            const userCtx = document.getElementById('userChart').getContext('2d');
+            
+            // Get user data for last 30 days
+            const { data: users } = await supabase
+                .from('profiles')
+                .select('created_at')
+                .gte('created_at', new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString());
+
+            const last30Days = Array.from({ length: 30 }, (_, i) => {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                return d.toISOString().split('T')[0];
+            }).reverse();
+
+            const userCounts = last30Days.map(date => 
+                users?.filter(u => u.created_at.split('T')[0] === date).length || 0
+            );
+
+            // Calculate cumulative
+            let cumulative = 0;
+            const cumulativeData = userCounts.map(count => cumulative += count);
+
+            userChart = new Chart(userCtx, {
+                type: 'line',
+                data: {
+                    labels: last30Days.map(d => new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })),
+                    datasets: [{
+                        label: 'Total Users',
+                        data: cumulativeData,
+                        borderColor: '#667eea',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            // Activity chart
+            const activityCtx = document.getElementById('activityChart').getContext('2d');
+            
+            const { data: activities } = await supabase
+                .from('activity_logs')
+                .select('created_at')
+                .gte('created_at', new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString());
+
+            const last7Days = Array.from({ length: 7 }, (_, i) => {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                return d.toISOString().split('T')[0];
+            }).reverse();
+
+            const activityCounts = last7Days.map(date => 
+                activities?.filter(a => a.created_at.split('T')[0] === date).length || 0
+            );
+
+            activityChart = new Chart(activityCtx, {
+                type: 'bar',
+                data: {
+                    labels: last7Days.map(d => new Date(d).toLocaleDateString('id-ID', { weekday: 'short' })),
+                    datasets: [{
+                        label: 'Activities',
+                        data: activityCounts,
+                        backgroundColor: '#764ba2',
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // Update user chart based on period
+        async function updateUserChart() {
+            const period = document.getElementById('userChartPeriod').value;
+            // Re-fetch data based on period and update chart
+        }
+
+        // Update activity chart
+        async function updateActivityChart() {
+            const period = document.getElementById('activityChartPeriod').value;
+            // Re-fetch data based on period and update chart
+        }
+
+        // User modal functions
+        function openUserModal() {
+            document.getElementById('userModal').classList.add('active');
+        }
+
+        function closeUserModal() {
+            document.getElementById('userModal').classList.remove('active');
+            document.getElementById('userForm').reset();
+        }
+
+        // Handle user form submit
+        document.getElementById('userForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('userEmail').value;
+            const password = document.getElementById('userPassword').value;
+            const fullName = document.getElementById('userFullName').value;
+            const role = parseInt(document.getElementById('userRole').value);
+
+            try {
+                const { data, error } = await supabase.auth.signUp({
+                    email: email,
+                    password: password,
+                    options: {
+                        data: {
+                            full_name: fullName,
+                            role: role
+                        }
+                    }
+                });
+
+                if (error) throw error;
+
+                alert('User created successfully!');
+                closeUserModal();
+                loadRecentUsers();
+                loadStats();
+
+            } catch (error) {
+                console.error('Error creating user:', error);
+                alert('Error creating user: ' + error.message);
+            }
+        });
+
+        // View file
+        function viewFile(fileId) {
+            window.location.href = `../download.html?id=${fileId}`;
+        }
+
+        // Delete file
+        async function deleteFile(fileId) {
+            if (!confirm('Are you sure you want to delete this file?')) return;
+
+            try {
+                const { error } = await supabase
+                    .from('files')
+                    .delete()
+                    .eq('id', fileId);
+
+                if (error) throw error;
+
+                alert('File deleted successfully');
+                loadRecentFiles();
+
+            } catch (error) {
+                console.error('Error deleting file:', error);
+                alert('Error deleting file: ' + error.message);
+            }
+        }
+
+        // Edit user
+        function editUser(userId) {
+            window.location.href = `users.html?edit=${userId}`;
+        }
+
+        // View user
+        function viewUser(userId) {
+            window.location.href = `users.html?view=${userId}`;
+        }
+
+        // Delete user
+        async function deleteUser(userId) {
+            if (!confirm('Are you sure you want to delete this user? This action cannot be undone.')) return;
+
+            try {
+                // Delete user's files
+                await supabase
+                    .from('files')
+                    .delete()
+                    .eq('user_id', userId);
+
+                // Delete user's posts
+                await supabase
+                    .from('blog_posts')
+                    .delete()
+                    .eq('user_id', userId);
+
+                // Delete profile
+                await supabase
+                    .from('profiles')
+                    .delete()
+                    .eq('id', userId);
+
+                // Note: Cannot delete auth user directly (requires admin API)
+                alert('User data deleted. Auth user needs to be deleted manually.');
+
+                loadRecentUsers();
+                loadStats();
+
+            } catch (error) {
+                console.error('Error deleting user:', error);
+                alert('Error deleting user: ' + error.message);
+            }
+        }
+
+        // Generate report
+        function generateReport() {
+            window.open('reports.html?generate=true', '_blank');
+        }
+
+        // Load all activity
+        function loadAllActivity() {
+            window.location.href = 'reports.html?tab=activity';
+        }
+
+        // Logout
+        async function logout() {
+            await supabase.auth.signOut();
+            window.location.href = '../login.html';
+        }
+
+        // Initialize
+        async function init() {
+            const user = await checkAuth();
+            if (!user) return;
+
+            await loadUserProfile();
+            await loadStats();
+            await loadRecentUsers();
+            await loadRecentFiles();
+            await loadActivity();
+            await initCharts();
+
+            // Refresh data every 30 seconds
+            setInterval(() => {
+                loadStats();
+                loadActivity();
+            }, 30000);
+        }
+
+        init();
+    </script>
+</body>
+</html>

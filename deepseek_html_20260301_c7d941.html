@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibnu Atthahilla | Portfolio & Creative Studio</title>
+    <meta name="description" content="Professional portfolio of Ibnu Atthahilla showcasing skills, experience, and creative works">
+    <meta name="keywords" content="portfolio, web developer, Ibnu Atthahilla, CV, resume, 3D artist, graphic design">
+    <meta name="author" content="Ibnu Atthahilla">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3B82F6",
+                        secondary: "#1E40AF",
+                        accent: "#10B981",
+                        dark: "#1F2937",
+                        light: "#F9FAFB"
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'montserrat': ['Montserrat', 'sans-serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-in-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'slide-in-left': 'slideInLeft 0.5s ease-out',
+                        'slide-in-right': 'slideInRight 0.5s ease-out',
+                        'pulse-slow': 'pulse 3s infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'rotate-slow': 'rotate 20s linear infinite',
+                        'shimmer': 'shimmer 2s infinite linear',
+                        'typewriter': 'typewriter 2s steps(20) infinite alternate',
+                        'spin-slow': 'spin 3s linear infinite',
+                        'wiggle': 'wiggle 1s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        slideInLeft: {
+                            '0%': { transform: 'translateX(-30px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' }
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(30px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(59, 130, 246, 0.5)' },
+                            '100%': { boxShadow: '0 0 40px rgba(59, 130, 246, 0.8)' }
+                        },
+                        rotate: {
+                            '0%': { transform: 'rotate(0deg)' },
+                            '100%': { transform: 'rotate(360deg)' }
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200px 0' },
+                            '100%': { backgroundPosition: 'calc(200px + 100%) 0' }
+                        },
+                        typewriter: {
+                            '0%': { width: '0%' },
+                            '100%': { width: '100%' }
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .progress-bar {
+            transition: width 1.5s ease-in-out;
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid #3B82F6;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #3B82F6; }
+        }
+        /* New styles for improved splash screen */
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(30, 64, 175, 0.05));
+            backdrop-filter: blur(10px);
+        }
+        .splash-gradient {
+            background: linear-gradient(45deg, #3B82F6, #1E40AF, #10B981, #3B82F6);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .project-preview {
+            position: fixed;
+            top: 0;
+            right: -500px;
+            width: 480px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+            transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        .project-preview.active {
+            right: 0;
+        }
+        .project-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        .project-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .iframe-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            transform: scale(0.8);
+            transform-origin: top left;
+            pointer-events: none;
+        }
+        .mobile-project-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+            display: none;
+        }
+        .nav-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #3B82F6;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .nav-link.active .nav-dot {
+            opacity: 1;
+        }
+        /* New styles for Creative Studio section */
+        .app-icon {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .app-icon:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        .preview-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        .preview-modal.active {
+            display: flex;
+        }
+        .preview-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            padding: 30px;
+            animation: slideUp 0.3s ease;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s;
+            z-index: 10;
+        }
+        .close-modal:hover {
+            color: #3B82F6;
+        }
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+        .run-code-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #3B82F6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .run-code-btn:hover {
+            background: #1E40AF;
+        }
+        .output-area {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            min-height: 100px;
+        }
+        /* 3D object styles */
+        .scene-3d {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            perspective: 1000px;
+        }
+        .cube {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            margin: 50px auto;
+            transform-style: preserve-3d;
+            animation: rotate-cube 10s infinite linear;
+        }
+        .cube-face {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(59, 130, 246, 0.7);
+            border: 2px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px black;
+        }
+        .front { transform: translateZ(50px); }
+        .back { transform: rotateY(180deg) translateZ(50px); }
+        .right { transform: rotateY(90deg) translateZ(50px); }
+        .left { transform: rotateY(-90deg) translateZ(50px); }
+        .top { transform: rotateX(90deg) translateZ(50px); }
+        .bottom { transform: rotateX(-90deg) translateZ(50px); }
+        @keyframes rotate-cube {
+            from { transform: rotateX(0deg) rotateY(0deg); }
+            to { transform: rotateX(360deg) rotateY(360deg); }
+        }
+        /* Comment section styles */
+        .comment-box {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        .comment-box:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .comment-author {
+            font-weight: bold;
+            color: #3B82F6;
+        }
+        .comment-time {
+            color: #888;
+            font-size: 12px;
+        }
+        .comment-text {
+            line-height: 1.6;
+        }
+        .load-more-btn {
+            background: #3B82F6;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+        .load-more-btn:hover {
+            background: #1E40AF;
+            transform: translateY(-2px);
+        }
+        .typing-effect {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid #3B82F6;
+            width: 0;
+            animation: typewriter 2s steps(40) 1s forwards, blink 1s step-end infinite;
+        }
+        @keyframes typewriter {
+            to { width: 100%; }
+        }
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+        .gallery-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        .gallery-img:hover {
+            transform: scale(1.05);
+        }
+        @media (max-width: 768px) {
+            .project-preview {
+                width: 100%;
+                right: -100%;
+            }
+            .mobile-project-btn {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body class="font-poppins bg-light text-dark min-h-screen">
+    <!-- Splash Screen - IMPROVED -->
+    <div id="splashScreen" class="fixed inset-0 splash-gradient z-50 flex flex-col items-center justify-center overflow-hidden">
+        <!-- Floating shapes -->
+        <div class="floating-shape w-64 h-64 top-10 left-10 animate-float" style="animation-delay: 5s"></div>
+        <div class="floating-shape w-40 h-40 bottom-20 right-20 animate-float" style="animation-delay: 5s"></div>
+        <div class="floating-shape w-32 h-32 top-1/2 left-20 animate-float" style="animation-delay: 5s"></div>
+        <div class="floating-shape w-24 h-24 top-20 right-40 animate-float" style="animation-delay: 5s"></div>
+        
+        <div class="text-center relative z-10 animate-fade-in">
+            <div class="mb-8">
+                <div class="w-32 h-32 md:w-40 md:h-40 mx-auto rounded-full border-4 border-white/30 overflow-hidden shadow-2xl mb-6 animate-glow">
+                    <img 
+                        src="https://files.clonix.cam/images/a24e345fa818.jpg" 
+                        alt="Ibnu Atthahilla"
+                        class="w-full h-full object-cover"
+                    />
+                </div>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-4 typewriter">Ibnu Atthahilla</h1>
+            <div class="relative inline-block">
+                <p class="text-xl md:text-2xl text-white/90 mb-6 relative z-10 px-4 py-2">
+                    Full Stack Developer, Digital Creative & experienced mentor
+                </p>
+                <div class="absolute inset-0 bg-white/10 backdrop-blur-sm rounded-full -z-10 animate-pulse-slow"></div>
+            </div>
+            
+            <div class="flex justify-center space-x-3 mb-8">
+                <div class="w-3 h-3 bg-white rounded-full animate-bounce-slow"></div>
+                <div class="w-3 h-3 bg-white rounded-full animate-bounce-slow" style="animation-delay: 5s"></div>
+                <div class="w-3 h-3 bg-white rounded-full animate-bounce-slow" style="animation-delay: 5s"></div>
+            </div>
+            
+            <div class="text-white/80 text-sm md:text-base max-w-md mx-auto mb-10 animate-slide-up">
+                Membuat pengalaman digital dengan mengikuti Zaman modern
+            </div>
+        </div>
+        
+        <button id="enterBtn" class="relative z-10 mt-8 px-10 py-4 bg-white text-primary font-bold rounded-full hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 group animate-slide-up">
+            <span class="flex items-center">
+                Lihat Portfolio 
+                <i class="fas fa-arrow-right ml-3 group-hover:translate-x-2 transition-transform duration-5000"></i>
+            </span>
+            <div class="absolute inset-0 rounded-full border-2 border-white/30 animate-ping opacity-0 group-hover:opacity-100"></div>
+        </button>
+        
+        <!-- Social icons in splash -->
+        <div class="absolute bottom-8 left-0 right-0 flex justify-center space-x-6 animate-fade-in" style="animation-delay: 1s">
+            <a href="wa.me/6285654120472?text=Halo" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300 transform hover:scale-110">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://github.com/gyrostops" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300 transform hover:scale-110">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://instagram.com/ibnuatth.xd" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300 transform hover:scale-110">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Projects Preview Sidebar -->
+    <div class="project-overlay" id="projectOverlay"></div>
+    <div class="project-preview" id="projectSidebar">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-2xl font-bold text-dark">Karyaku</h2>
+                <button id="closeProjectBtn" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors">
+                    <i class="fas fa-times text-gray-600"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-8">
+                <!-- Project 1 -->
+                <div class="project-item bg-light rounded-xl p-6 card-hover">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="text-xl font-semibold text-primary">TokoVorie E-commerce</h3>
+                            <p class="text-gray-600">Platform E-commerce yang menyediakan produk digital</p>
+                        </div>
+                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">Live</span>
+                    </div>
+                    
+                    <div class="iframe-container mb-4">
+                        <iframe 
+                            src="https://tokovorie.xgtib.my.id" 
+                            title="TokoVorie Preview"
+                            loading="lazy"
+                            sandbox="allow-same-origin allow-scripts"
+                        ></iframe>
+                        <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-white/80 to-transparent">
+                            <a href="https://tokovorie.xgtib.my.id" target="_blank" class="px-6 py-3 bg-primary text-white rounded-full hover:bg-secondary transition-all">
+                                Kunjungi Situs <i class="fas fa-external-link-alt ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">HTML</span>
+                        <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">Node.js</span>
+                        <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">CPP</span>
+                        <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">SQL & Json</span>
+                    </div>
+                    
+                    <p class="text-gray-600 text-sm">
+                        A full-featured e-commerce platform with user authentication, product management, shopping cart, and payment integration.
+                    </p>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-item bg-light rounded-xl p-6 card-hover">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="text-xl font-semibold text-primary">TaskFlow Manager</h3>
+                            <p class="text-gray-600">Project management web application</p>
+                        </div>
+                        <span class="bg-accent/10 text-accent px-3 py-1 rounded-full text-sm">Featured</span>
+                    </div>
+                    
+                    <div class="iframe-container mb-4">
+                        <!-- For demo, using a placeholder. In real scenario, use actual iframe URL -->
+                        <div class="w-full h-full bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center">
+                            <div class="text-center p-8">
+                                <i class="fas fa-tasks text-primary text-5xl mb-4"></i>
+                                <p class="text-dark font-semibold">Web App Development & Management Service</p>
+                                <p class="text-gray-600 text-sm mt-2">Project Interaktif, animatif dan stylish</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">Vue.js</span>
+                        <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">Express.js</span>
+                        <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">PostgreSQL</span>
+                        <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">WebSocket</span>
+                    </div>
+                    
+                    <p class="text-gray-600 text-sm">
+                        Real-time collaborative project management tool with drag-and-drop interface, team collaboration, and progress tracking.
+                    </p>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-item bg-light rounded-xl p-6 card-hover">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="text-xl font-semibold text-primary">Portfolio Website</h3>
+                            <p class="text-gray-600">Personal portfolio & showcase</p>
+                        </div>
+                        <span class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm">Open Source</span>
+                    </div>
+                    
+                    <div class="iframe-container mb-4">
+                        <div class="w-full h-full bg-gradient-to-br from-secondary/10 to-primary/10 flex items-center justify-center">
+                            <div class="text-center p-8">
+                                <i class="fas fa-laptop-code text-primary text-5xl mb-4"></i>
+                                <p class="text-dark font-semibold">Portfolio Preview</p>
+                                <p class="text-gray-600 text-sm mt-2">This portfolio website itself</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">HTML5</span>
+                        <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">Tailwind CSS</span>
+                        <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">JavaScript</span>
+                        <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">GSAP</span>
+                    </div>
+                    
+                    <p class="text-gray-600 text-sm">
+                        Responsive portfolio website with animated elements, interactive project showcase, and modern UI/UX design principles.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-gray-200">
+                <h3 class="text-lg font-semibold mb-4">View All Projects</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <a href="#" class="bg-primary/5 hover:bg-primary/10 p-4 rounded-lg transition-colors text-center">
+                        <i class="fas fa-code text-primary text-xl mb-2"></i>
+                        <p class="text-sm font-medium">GitHub Profile</p>
+                    </a>
+                    <a href="#" class="bg-primary/5 hover:bg-primary/10 p-4 rounded-lg transition-colors text-center">
+                        <i class="fas fa-briefcase text-primary text-xl mb-2"></i>
+                        <p class="text-sm font-medium">More Projects</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Modal for App Demos -->
+    <div id="previewModal" class="preview-modal">
+        <div class="preview-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="hidden">
+        <!-- Header/Navigation - SIMPLIFIED -->
+        <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-sm shadow-sm">
+            <nav class="container mx-auto px-4 py-4">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center animate-rotate-slow">
+                            <span class="text-white font-bold text-lg">NU</span>
+                        </div>
+                        <span class="text-xl font-bold text-dark">Ibnu Atthahilla</span>
+                    </div>
+                    
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#home" class="nav-link text-gray-600 hover:text-primary transition-colors relative group flex items-center">
+                            <span class="nav-dot mr-2"></span>
+                            Home
+                        </a>
+                        <a href="#about" class="nav-link text-gray-600 hover:text-primary transition-colors relative group flex items-center">
+                            <span class="nav-dot mr-2"></span>
+                            About
+                        </a>
+                        <a href="#experience" class="nav-link text-gray-600 hover:text-primary transition-colors relative group flex items-center">
+                            <span class="nav-dot mr-2"></span>
+                            Experience
+                        </a>
+                        <a href="#skills" class="nav-link text-gray-600 hover:text-primary transition-colors relative group flex items-center">
+                            <span class="nav-dot mr-2"></span>
+                            Skills
+                        </a>
+                        <a href="#creativestudio" class="nav-link text-gray-600 hover:text-primary transition-colors relative group flex items-center">
+                            <span class="nav-dot mr-2"></span>
+                            Creative Studio
+                        </a>
+                        <a href="#comments" class="nav-link text-gray-600 hover:text-primary transition-colors relative group flex items-center">
+                            <span class="nav-dot mr-2"></span>
+                            Comments
+                        </a>
+                        <a href="#contact" class="nav-link text-gray-600 hover:text-primary transition-colors relative group flex items-center">
+                            <span class="nav-dot mr-2"></span>
+                            Contact
+                        </a>
+                        <button id="desktopProjectBtn" class="flex items-center space-x-2 px-4 py-2 bg-primary text-white rounded-full hover:bg-secondary transition-all duration-300 shadow-md hover:shadow-lg">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Projects</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Only Project button for mobile -->
+                    <button id="mobileProjectBtn" class="md:hidden w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center shadow-md">
+                        <i class="fas fa-briefcase"></i>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Mobile Project Button -->
+        <button id="floatingProjectBtn" class="mobile-project-btn w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-secondary transition-all transform hover:scale-110 animate-bounce-slow">
+            <i class="fas fa-briefcase text-lg"></i>
+        </button>
+
+        <main>
+            <!-- Hero Section -->
+            <section id="home" class="py-16 md:py-24 bg-gradient-to-br from-primary/10 to-secondary/10">
+                <div class="container mx-auto px-4">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 mb-12 md:mb-0 animate-slide-in-left">
+                            <h1 class="text-4xl md:text-5xl font-bold mb-6">Hi, I'm <span class="text-primary">Ibnu Atthahilla</span></h1>
+                            <p class="text-xl text-gray-600 mb-8">Full Stack Developer, Digital Creative & Experience Mentor</p>
+                            <p class="text-gray-500 mb-8">Working in the field of WebApp Creation, Website Management, and Repair</p>
+                            <div class="flex flex-wrap gap-4">
+                                <a href="#contact" class="px-6 py-3 bg-primary text-white rounded-full hover:bg-secondary transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg">
+                                    Contact Me
+                                </a>
+                                <button id="heroProjectBtn" class="px-6 py-3 border-2 border-primary text-primary rounded-full hover:bg-primary hover:text-white transition-all duration-300 flex items-center shadow-sm hover:shadow-md">
+                                    <i class="fas fa-briefcase mr-2"></i> View Projects
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="md:w-1/2 flex justify-center animate-slide-in-right">
+                            <div class="relative">
+                                <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-8 border-white shadow-2xl">
+                                    <img 
+                                        src="https://files.clonix.cam/images/a24e345fa818.jpg" 
+                                        alt="Ibnu Atthahilla Profile Photo" 
+                                        class="w-full h-full object-cover"
+                                        loading="lazy"
+                                    />
+                                </div>
+                                <div class="absolute -bottom-4 -right-4 bg-accent text-white px-6 py-3 rounded-full shadow-lg animate-pulse-slow">
+                                    <span class="font-bold">Available for Work</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section - UPDATED with Education -->
+            <section id="about" class="py-16 bg-white">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-3xl font-bold text-center mb-12">About Me</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div class="animate-fade-in">
+                            <h3 class="text-2xl font-semibold mb-6 text-primary">Personal Information</h3>
+                            <div class="space-y-4">
+                                <div class="flex">
+                                    <span class="w-32 font-medium">Full Name:</span>
+                                    <span>Ibnu Atthahilla</span>
+                                </div>
+                                <div class="flex">
+                                    <span class="w-32 font-medium">Location:</span>
+                                    <span>  Kota Pontianak, Kalimantan Barat, Indonesia</span>
+                                </div>
+                                <div class="flex">
+                                    <span class="w-32 font-medium">Email:</span>
+                                    <span>ibnu.atthahilla@boxfi.uk</span>
+                                </div>
+                                <div class="flex">
+                                    <span class="w-32 font-medium">Phone:</span>
+                                    <span>+62 856 5412 0472</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Education Timeline -->
+                            <div class="mt-8">
+                                <h4 class="text-xl font-semibold mb-4 text-primary">Education</h4>
+                                <div class="space-y-6">
+                                    <!-- Latest Education -->
+                                    <div class="relative pl-8 border-l-2 border-primary">
+                                        <div class="absolute -left-[9px] top-0 w-4 h-4 bg-primary rounded-full"></div>
+                                        <div class="mb-2">
+                                            <h5 class="font-semibold">informatics Engineering</h5>
+                                            <p class="text-gray-600">University Of -</p>
+                                            <span class="text-sm text-primary font-medium">2027 - </span>
+                                        </div>
+                                        <p class="text-gray-600 text-sm">
+                                            Specialized in Software Engineering and Web Development.
+                                        </p>
+                                    </div>
+                                    
+                                    <!-- Earliest Education -->
+                                    <div class="relative pl-8 border-l-2 border-gray-200">
+                                        <div class="absolute -left-[9px] top-0 w-4 h-4 bg-gray-300 rounded-full"></div>
+                                        <div class="mb-2">
+                                            <h5 class="font-semibold">Senior High School - Terapan Kurikulum Merdeka</h5>
+                                            <p class="text-gray-600">SMA Negeri 13 Pontianak</p>
+                                            <span class="text-sm text-gray-500 font-medium">2024 - 2027</span>
+                                        </div>
+                                        <p class="text-gray-600 text-sm">
+                                            Focused on Advanced Informatics and Mathematics Active in computer club and programming competitions.
+                                        </p>
+                                    </div>
+                                    
+                                    <!-- Additional Education (if any) -->
+                                    <div class="relative pl-8 border-l-2 border-gray-200">
+                                        <div class="absolute -left-[9px] top-0 w-4 h-4 bg-gray-300 rounded-full"></div>
+                                        <div class="mb-2">
+                                            <h5 class="font-semibold">Junior High School</h5>
+                                            <p class="text-gray-600">SMP Negeri 12 Pontianak</p>
+                                            <span class="text-sm text-gray-500 font-medium">2021 - 2024</span>
+                                        </div>
+                                        <p class="text-gray-600 text-sm">
+                                            Developed A simple automated whatsapp bot for the first time with access to the @Adiwajshing/Baileys module
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="animate-fade-in" style="animation-delay: 0.2s">
+                            <h3 class="text-2xl font-semibold mb-6 text-primary">Interests & Talents</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-light p-4 rounded-lg card-hover">
+                                    <i class="fas fa-code text-primary text-2xl mb-3"></i>
+                                    <h4 class="font-semibold">Web Development</h4>
+                                    <p class="text-sm text-gray-600 mt-2">Full-stack development with modern frameworks</p>
+                                </div>
+                                <div class="bg-light p-4 rounded-lg card-hover">
+                                    <i class="fas fa-paint-brush text-primary text-2xl mb-3"></i>
+                                    <h4 class="font-semibold">UI/UX Design</h4>
+                                    <p class="text-sm text-gray-600 mt-2">Creating intuitive and beautiful user interfaces</p>
+                                </div>
+                                <div class="bg-light p-4 rounded-lg card-hover">
+                                    <i class="fas fa-chart-line text-primary text-2xl mb-3"></i>
+                                    <h4 class="font-semibold">Data Analysis</h4>
+                                    <p class="text-sm text-gray-600 mt-2">Extracting insights from complex datasets</p>
+                                </div>
+                                <div class="bg-light p-4 rounded-lg card-hover">
+                                    <i class="fas fa-music text-primary text-2xl mb-3"></i>
+                                    <h4 class="font-semibold">Paskibra Mentoring</h4>
+                                    <p class="text-sm text-gray-600 mt-2">Building team, Trust, And Choreography in every movement</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Bio Section -->
+                            <div class="mt-8">
+                                <h4 class="text-xl font-semibold mb-4 text-primary">Bio</h4>
+                                <p class="text-gray-600 mb-4">
+                                     Enjoy learning WebApp development, also learning Robotics lately, quite experienced in Web Development for following developments and many new frameworks so that it can remain standing among the many developers/website makers in this modern era
+                                </p>
+                                <p class="text-gray-600">
+                                    Currently exploring AI integration in web applications and mentoring junior developers 
+                                    in modern web technologies. Always eager to learn new technologies and tackle challenging projects.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience Section -->
+            <section id="experience" class="py-16 bg-gradient-to-br from-primary/5 to-secondary/5">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-3xl font-bold text-center mb-12">Experience</h2>
+                    
+                    <div class="max-w-4xl mx-auto">
+                        <!-- Work Experience -->
+                        <div class="mb-12 animate-slide-up">
+                            <h3 class="text-2xl font-semibold mb-8 text-primary flex items-center">
+                                <i class="fas fa-briefcase mr-3"></i> Work Experience
+                            </h3>
+                            
+                            <div class="space-y-8">
+                                <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <div>
+                                            <h4 class="text-xl font-semibold">Freelancer On Any Project and other</h4>
+                                            <p class="text-gray-600">Whatsapp, Recoder And other</p>
+                                        </div>
+                                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">2021 - Present</span>
+                                    </div>
+                                    <p class="text-gray-600">Currently running a Freelance WS which I have been following for quite a long time, experienced in fixing errors/bugs in code and changing code according to user requests, Editing several photos/video Filmed</p>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <div>
+                                            <h4 class="text-xl font-semibold">Waiter && Waitress</h4>
+                                            <p class="text-gray-600">Salad Mertua Dine In</p>
+                                        </div>
+                                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">2025, February Until 2025 June</span>
+                                    </div>
+                                    <p class="text-gray-600">Having experience as a waitress in a starred restaurant gave me the experience of working directly with the staff there and learning about the world of F&B for the first time.</p>
+                                </div>
+                           <div class="space-y-8">
+                                <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <div>
+                                            <h4 class="text-xl font-semibold">Barista</h4>
+                                            <p class="text-gray-600">Covers all fields at once</p>
+                                        </div>
+                                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">2025 June - 2025 Auguste</span>
+                                    </div>
+                                    <p class="text-gray-600">It made me delve deeper into the world of FnB because I did everything including Kitchen, Waitress, Barista and Cashier.</p>
+                                </div>
+                                   <div class="space-y-8">
+                                <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <div>
+                                            <h4 class="text-xl font-semibold">Coach Paskibra</h4>
+                                            <p class="text-gray-600">SDN 34 PONTIANAK KOTA</p>
+                                        </div>
+                                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">2024 Auguste - 2025 January</span>
+                                    </div>
+                                    <p class="text-gray-600">Becoming a trainer made me strengthen my Public Speaking, my Leadership and spread my experience through the competitions I participated in throughout that time.  </p>
+                                </div>
+                            </div>
+                       </div>
+                        
+                        <!-- Organization Experience -->
+                        <div class="animate-slide-up" style="animation-delay: 0.2s">
+                            <h3 class="text-2xl font-semibold mb-8 text-primary flex items-center">
+                                <i class="fas fa-users mr-3"></i> Organization Experience 
+                            </h3>
+                            
+                                <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <div>
+                                            <h4 class="text-xl font-semibold">OSIS SMP</h4>
+                                            <p class="text-gray-600">SMPN 12 PONTIANAK</p>
+                                        </div>
+                                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">2022 - 2024</span>
+                                    </div>
+                                    <p class="text-gray-600">It made me learn a lot about managing school events, evaluating teams, participating in activities that hone leadership such as LDK, building self-confidence in front of an audience, developing...And hone your ability to speak in front of a large audience to give direction and build a friendly environment.</p>
+                                </div>
+                                                            <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <div>
+                                            <h4 class="text-xl font-semibold">OSIS SMA</h4>
+                                            <p class="text-gray-600">SMAN 13 PONTIANAK</p>
+                                        </div>
+                                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">2024 - 2025</span>
+                                    </div>
+                                    <p class="text-gray-600">I got the experience that the selfishness of leaders does not have to be faced with selfishness themselves, they will only continue to rule without acting in my position which is less than 1 period, I got a lot of disappointment from the leader's unfair attitude towards members, this actually sharpened it even more. </p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills Section - UPDATED with Programming Languages -->
+            <section id="skills" class="py-16 bg-white">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-3xl font-bold text-center mb-12">Skills & Expertise</h2>
+                    
+                    <div class="max-w-4xl mx-auto">
+                        <!-- Programming Languages Section -->
+                        <div class="mb-12 animate-fade-in">
+                            <h3 class="text-2xl font-semibold mb-6 text-primary flex items-center">
+                                <i class="fas fa-code mr-3"></i> Programming Languages
+                            </h3>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Mastered Languages -->
+                                <div class="bg-gradient-to-br from-primary/5 to-secondary/5 p-6 rounded-xl">
+                                    <h4 class="text-lg font-semibold mb-4 text-primary">Bahasa yang Dikuasai <span class="text-sm text-gray-500">(Mastered)</span></h4>
+                                    <div class="flex flex-wrap gap-3">
+                                        <span class="px-4 py-2 bg-primary text-white rounded-full text-sm font-medium">HTML</span>
+                                        <span class="px-4 py-2 bg-primary text-white rounded-full text-sm font-medium">CSS</span>
+                                        <span class="px-4 py-2 bg-primary text-white rounded-full text-sm font-medium">JavaScript</span>
+                                        <span class="px-4 py-2 bg-primary text-white rounded-full text-sm font-medium">CPP</span>
+                                        <span class="px-4 py-2 bg-primary text-white rounded-full text-sm font-medium">Node.js</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Understood Languages -->
+                                <div class="bg-gradient-to-br from-accent/5 to-primary/5 p-6 rounded-xl">
+                                    <h4 class="text-lg font-semibold mb-4 text-accent">Bahasa yang Dipahami <span class="text-sm text-gray-500">(Understood)</span></h4>
+                                    <div class="flex flex-wrap gap-3">
+                                        <span class="px-4 py-2 bg-accent text-white rounded-full text-sm font-medium">Python</span>
+                                        <span class="px-4 py-2 bg-accent text-white rounded-full text-sm font-medium">Java</span>
+                                        <span class="px-4 py-2 bg-accent text-white rounded-full text-sm font-medium">GDscript</span>
+                                        <span class="px-4 py-2 bg-accent text-white rounded-full text-sm font-medium">SQL</span>
+                                        <span class="px-4 py-2 bg-accent text-white rounded-full text-sm font-medium">Query</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- Technical Skills -->
+                            <div class="animate-slide-in-left">
+                                <h3 class="text-2xl font-semibold mb-8 text-primary">Technical Skills</h3>
+                                
+                                <div class="space-y-6">
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="font-medium">JavaScript</span>
+                                            <span class="text-primary font-semibold">95%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div class="bg-primary h-2.5 rounded-full progress-bar" style="width: 95%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="font-medium">HTML/CSS</span>
+                                            <span class="text-primary font-semibold">100%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div class="bg-primary h-2.5 rounded-full progress-bar" style="width: 100%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="font-medium">Node.js</span>
+                                            <span class="text-primary font-semibold">85%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div class="bg-primary h-2.5 rounded-full progress-bar" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="font-medium">UI/UX Design</span>
+                                            <span class="text-primary font-semibold">80%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div class="bg-primary h-2.5 rounded-full progress-bar" style="width: 80%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="font-medium">Database Management</span>
+                                            <span class="text-primary font-semibold">75%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div class="bg-primary h-2.5 rounded-full progress-bar" style="width: 75%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Soft Skills -->
+                            <div class="animate-slide-in-right">
+                                <h3 class="text-2xl font-semibold mb-8 text-primary">Soft Skills</h3>
+                                
+                                <div class="space-y-6">
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="font-medium">Communication (Indonesian and English)</span>
+                                            <span class="text-primary font-semibold">92%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div class="bg-accent h-2.5 rounded-full progress-bar" style="width: 92%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="font-medium">Leadership</span>
+                                            <span class="text-primary font-semibold">98%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div class="bg-accent h-2.5 rounded-full progress-bar" style="width: 88%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="font-medium">Problem Solving</span>
+                                            <span class="text-primary font-semibold">95%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div class="bg-accent h-2.5 rounded-full progress-bar" style="width: 95%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="font-medium">Teamwork</span>
+                                            <span class="text-primary font-semibold">90%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div class="bg-accent h-2.5 rounded-full progress-bar" style="width: 90%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="font-medium">Public Speakingt</span>
+                                            <span class="text-primary font-semibold">90%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                            <div class="bg-accent h-2.5 rounded-full progress-bar" style="width: 90%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Creative Studio Section - NEW with Images -->
+            <section id="creativestudio" class="py-16 bg-gradient-to-br from-primary/5 to-accent/5">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-3xl font-bold text-center mb-4">Creative Studio</h2>
+                    <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Klik pada gambar untuk melihat contoh karya saya</p>
+                    
+                    <!-- Logo Design Section -->
+                    <div class="mb-16 animate-fade-in">
+                        <h3 class="text-2xl font-semibold mb-8 text-primary flex items-center">
+                            <i class="fas fa-paint-brush mr-3"></i> Logo Design
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Simple Logo -->
+                            <div class="bg-white p-6 rounded-xl shadow-sm card-hover text-center cursor-pointer" onclick="showLogoPreview('simple')">
+                                <img src="https://via.placeholder.com/300x200/3B82F6/ffffff?text=Simple+Logo+Design" alt="Simple Logo" class="w-full h-48 object-cover rounded-lg mb-4">
+                                <h4 class="font-semibold mb-2">Simple Logo</h4>
+                                <p class="text-sm text-gray-600">Logo minimalis dengan bentuk dasar</p>
+                                <div class="mt-4 text-primary">
+                                    <i class="fas fa-search-plus mr-1"></i> Klik untuk lihat detail
+                                </div>
+                            </div>
+                            
+                            <!-- Complex Logo -->
+                            <div class="bg-white p-6 rounded-xl shadow-sm card-hover text-center cursor-pointer" onclick="showLogoPreview('complex')">
+                                <img src="https://via.placeholder.com/300x200/1E40AF/ffffff?text=Complex+Logo+Design" alt="Complex Logo" class="w-full h-48 object-cover rounded-lg mb-4">
+                                <h4 class="font-semibold mb-2">Complex Logo</h4>
+                                <p class="text-sm text-gray-600">Logo dengan detail dan gradasi</p>
+                                <div class="mt-4 text-primary">
+                                    <i class="fas fa-search-plus mr-1"></i> Klik untuk lihat detail
+                                </div>
+                            </div>
+                            
+                            <!-- Expert Logo -->
+                            <div class="bg-white p-6 rounded-xl shadow-sm card-hover text-center cursor-pointer" onclick="showLogoPreview('expert')">
+                                <img src="https://via.placeholder.com/300x200/10B981/ffffff?text=Expert+3D+Logo" alt="Expert Logo" class="w-full h-48 object-cover rounded-lg mb-4">
+                                <h4 class="font-semibold mb-2">Expert Logo</h4>
+                                <p class="text-sm text-gray-600">Logo kompleks dengan efek 3D</p>
+                                <div class="mt-4 text-primary">
+                                    <i class="fas fa-search-plus mr-1"></i> Klik untuk lihat detail
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Digital Poster & Video Editing -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                        <!-- Poster Design -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm card-hover cursor-pointer" onclick="showPosterPreview()">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-pager text-primary text-xl"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold">Poster Digital Typewriter</h3>
+                            </div>
+                            <img src="https://via.placeholder.com/600x300/3B82F6/ffffff?text=Typewriter+Poster+Design" alt="Poster Typewriter" class="w-full h-48 object-cover rounded-lg mb-4">
+                            <p class="text-gray-600">Poster dengan efek mesin tik vintage</p>
+                        </div>
+                        
+                        <!-- Video Editing -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm card-hover cursor-pointer" onclick="showVideoPreview()">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-video text-primary text-xl"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold">Video Editing</h3>
+                            </div>
+                            <img src="https://via.placeholder.com/600x300/1E40AF/ffffff?text=Video+Editing+Showcase" alt="Video Editing" class="w-full h-48 object-cover rounded-lg mb-4">
+                            <p class="text-gray-600">Editing video sederhana dengan efek kreatif</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 3D Object Section -->
+                    <div class="mb-16 animate-fade-in">
+                        <h3 class="text-2xl font-semibold mb-8 text-primary flex items-center">
+                            <i class="fas fa-cube mr-3"></i> 3D Object
+                        </h3>
+                        
+                        <div class="bg-white p-8 rounded-xl shadow-sm cursor-pointer" onclick="show3DPreview()">
+                            <div class="scene-3d">
+                                <div class="cube" id="interactiveCube">
+                                    <div class="cube-face front">FRONT</div>
+                                    <div class="cube-face back">BACK</div>
+                                    <div class="cube-face right">RIGHT</div>
+                                    <div class="cube-face left">LEFT</div>
+                                    <div class="cube-face top">TOP</div>
+                                    <div class="cube-face bottom">BOTTOM</div>
+                                </div>
+                            </div>
+                            <p class="text-center text-gray-600 mt-4">Klik cube untuk mengubah warna! Klik area ini untuk lihat koleksi 3D</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Applications Experience -->
+                    <div class="animate-fade-in">
+                        <h3 class="text-2xl font-semibold mb-8 text-primary flex items-center">
+                            <i class="fas fa-mobile-alt mr-3"></i> Aplikasi yang Dikuasai
+                        </h3>
+                        
+                        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                            <div class="bg-white p-4 rounded-xl shadow-sm text-center card-hover cursor-pointer" onclick="showAppPreview('canva')">
+                                <img src="https://via.placeholder.com/150x150/3B82F6/ffffff?text=Canva" alt="Canva" class="w-20 h-20 mx-auto mb-3 rounded-lg object-cover">
+                                <h4 class="font-semibold">Canva</h4>
+                                <p class="text-xs text-gray-500 mt-1">Klik untuk lihat contoh</p>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-xl shadow-sm text-center card-hover cursor-pointer" onclick="showAppPreview('pixellab')">
+                                <img src="https://via.placeholder.com/150x150/1E40AF/ffffff?text=PixelLab" alt="PixelLab" class="w-20 h-20 mx-auto mb-3 rounded-lg object-cover">
+                                <h4 class="font-semibold">PixelLab</h4>
+                                <p class="text-xs text-gray-500 mt-1">Klik untuk lihat contoh</p>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-xl shadow-sm text-center card-hover cursor-pointer" onclick="showAppPreview('ibispaint')">
+                                <img src="https://via.placeholder.com/150x150/10B981/ffffff?text=Ibispaint+X" alt="Ibispaint X" class="w-20 h-20 mx-auto mb-3 rounded-lg object-cover">
+                                <h4 class="font-semibold">Ibispaint X</h4>
+                                <p class="text-xs text-gray-500 mt-1">Klik untuk lihat contoh</p>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-xl shadow-sm text-center card-hover cursor-pointer" onclick="showAppPreview('nomad')">
+                                <img src="https://via.placeholder.com/150x150/8B5CF6/ffffff?text=Nomad+Sculpt" alt="Nomad Sculpt" class="w-20 h-20 mx-auto mb-3 rounded-lg object-cover">
+                                <h4 class="font-semibold">Nomad Sculpt</h4>
+                                <p class="text-xs text-gray-500 mt-1">Klik untuk lihat contoh</p>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-xl shadow-sm text-center card-hover cursor-pointer" onclick="showAppPreview('prisma')">
+                                <img src="https://via.placeholder.com/150x150/EC4899/ffffff?text=Prisma+3D" alt="Prisma 3D" class="w-20 h-20 mx-auto mb-3 rounded-lg object-cover">
+                                <h4 class="font-semibold">Prisma 3D</h4>
+                                <p class="text-xs text-gray-500 mt-1">Klik untuk lihat contoh</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comments Section - NEW with JSONBin -->
+            <section id="comments" class="py-16 bg-white">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-3xl font-bold text-center mb-12">Komentar & Pesan</h2>
+                    
+                    <div class="max-w-3xl mx-auto">
+                        <!-- Comment Form -->
+                        <div class="bg-gradient-to-br from-primary/5 to-accent/5 p-8 rounded-xl shadow-sm mb-12 animate-slide-up">
+                            <h3 class="text-2xl font-semibold mb-6 text-primary">Tinggalkan Komentar</h3>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2">Nama (Opsional)</label>
+                                <input type="text" id="commentName" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Anonim">
+                                <p class="text-sm text-gray-500 mt-1">Kosongkan untuk komentar anonim</p>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2">Komentar <span class="text-red-500">*</span></label>
+                                <textarea id="commentText" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Tulis komentar Anda..."></textarea>
+                            </div>
+                            
+                            <button onclick="submitComment()" class="w-full px-6 py-3 bg-primary text-white rounded-full hover:bg-secondary transition-all transform hover:scale-105 flex items-center justify-center">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                Kirim Komentar
+                            </button>
+                            <div id="commentStatus" class="mt-4 text-center hidden"></div>
+                        </div>
+                        
+                        <!-- Comments List -->
+                        <div class="animate-fade-in">
+                            <h3 class="text-2xl font-semibold mb-6 text-primary flex items-center justify-between">
+                                <span><i class="fas fa-comments mr-2"></i> Komentar Terbaru</span>
+                                <span class="text-sm bg-primary/10 text-primary px-3 py-1 rounded-full" id="commentCount">0</span>
+                            </h3>
+                            
+                            <div id="commentsList" class="space-y-4">
+                                <!-- Comments will be loaded here -->
+                                <div class="text-center text-gray-500 py-8">
+                                    <i class="fas fa-spinner fa-spin text-3xl mb-3"></i>
+                                    <p>Memuat komentar...</p>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center mt-8">
+                                <button onclick="loadMoreComments()" class="load-more-btn hidden" id="loadMoreBtn">
+                                    <i class="fas fa-sync-alt mr-2"></i>
+                                    Muat Lebih Banyak
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="py-16 bg-gradient-to-br from-primary/10 to-secondary/10">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-3xl font-bold text-center mb-12">Get In Touch</h2>
+                    
+                    <div class="max-w-6xl mx-auto">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                            <!-- Contact Cards -->
+                            <div class="bg-white p-6 rounded-xl shadow-sm text-center card-hover animate-fade-in">
+                                <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-envelope text-primary text-2xl"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold mb-2">Email</h3>
+                                <p class="text-gray-600">ibnu.atthahilla@boxfi.uk</p>
+                                <a href="mailto:ibnu.atthahilla@example.com" class="inline-block mt-4 text-primary hover:text-secondary">Send Email</a>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-xl shadow-sm text-center card-hover animate-fade-in" style="animation-delay: 0.1s">
+                                <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-phone text-primary text-2xl"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold mb-2">Phone</h3>
+                                <p class="text-gray-600">+62 856 5412 0472</p>
+                                <a href="tel:+6281234567890" class="inline-block mt-4 text-primary hover:text-secondary">Call Now</a>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-xl shadow-sm text-center card-hover animate-fade-in" style="animation-delay: 0.2s">
+                                <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-map-marker-alt text-primary text-2xl"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold mb-2">Location</h3>
+                                <p class="text-gray-600">Kota Pontianak, Indonesia</p>
+                                <a href="https://maps.app.goo.gl/moM1x217r1n3oMPYA" class="inline-block mt-4 text-primary hover:text-secondary">View Map</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Social Media -->
+                        <div class="text-center animate-slide-up">
+                            <h3 class="text-2xl font-semibold mb-8">Connect With Me</h3>
+                            <div class="flex justify-center space-x-6">
+                                <a href="https://github.com/gyrostops" class="social-icon w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center hover:bg-secondary transition-all transform hover:scale-110">
+                                    <i class="fab fa-github text-lg"></i>
+                                </a>
+                                <a href="https://instagram.com/ibnuatth.xd" class="social-icon w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center hover:bg-secondary transition-all transform hover:scale-110">
+                                    <i class="fab fa-instagram text-lg"></i>
+                                </a>
+                                <a href="https://x.com/xgtiboffc" class="social-icon w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center hover:bg-secondary transition-all transform hover:scale-110">
+                                    <i class="fab fa-twitter text-lg"></i>
+                                </a>
+                                <a href="https://www.facebook.com/share/17ricDoVU6/" class="social-icon w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center hover:bg-secondary transition-all transform hover:scale-110">
+                                    <i class="fab fa-facebook-f text-lg"></i>
+                                <a href="wa.me/6285654120472?text=Halo" class="social-icon w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center hover:bg-secondary transition-all transform hover:scale-110">
+                                    <i class="fab fa-whatsapp text-lg"></i>
+                                </a>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-dark text-white py-12">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="mb-6 md:mb-0">
+                        <div class="flex items-center space-x-2 mb-4">
+                            <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                                <span class="text-white font-bold text-lg">IA</span>
+                            </div>
+                            <span class="text-xl font-bold">Ibnu Atthahilla</span>
+                        </div>
+                        <p class="text-gray-400">Full Stack Developer & Digital Creative</p>
+                    </div>
+                    
+                    <div class="text-center md:text-right">
+                        <p class="text-gray-400 mb-4">© 2024 Ibnu Atthahilla. All rights reserved.</p>
+                        <p class="text-gray-400">Designed with <i class="fas fa-heart text-red-500"></i> and passion</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // JSONBin configuration
+        const JSONBIN_URL = "https://api.jsonbin.io/v3/b/67a5a1c1acd3cb34a8daa7ea"; // Ganti dengan bin ID Anda
+        const JSONBIN_API_KEY = "$2a$10$i6BFOdY/8YyPpJ9Yh3yXqO4K5L6M7N8B9V0C1W2X3Y4Z5A6B7C8D9E0F"; // Ganti dengan API key Anda
+        let currentPage = 1;
+        const commentsPerPage = 5;
+        let allComments = [];
+
+        // Device fingerprint generation
+        function getDeviceFingerprint() {
+            const userAgent = navigator.userAgent;
+            const language = navigator.language;
+            const screenRes = `${screen.width}x${screen.height}`;
+            const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            const fingerprint = `${userAgent}-${language}-${screenRes}-${timezone}`;
+            
+            // Simple hash function
+            let hash = 0;
+            for (let i = 0; i < fingerprint.length; i++) {
+                hash = ((hash << 5) - hash) + fingerprint.charCodeAt(i);
+                hash |= 0;
+            }
+            return Math.abs(hash).toString(16);
+        }
+
+        // Load comments from JSONBin
+        async function loadComments(page = 1) {
+            try {
+                const response = await fetch(`${JSONBIN_URL}/latest`, {
+                    headers: {
+                        'X-Master-Key': JSONBIN_API_KEY
+                    }
+                });
+                
+                if (!response.ok) throw new Error('Failed to load comments');
+                
+                const data = await response.json();
+                allComments = data.record.comments || [];
+                
+                displayComments(page);
+                updateCommentCount();
+            } catch (error) {
+                console.error('Error loading comments:', error);
+                document.getElementById('commentsList').innerHTML = `
+                    <div class="text-center text-gray-500 py-8">
+                        <i class="fas fa-exclamation-circle text-3xl mb-3 text-red-500"></i>
+                        <p>Gagal memuat komentar. Silakan refresh halaman.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Display comments
+        function displayComments(page) {
+            const start = (page - 1) * commentsPerPage;
+            const end = start + commentsPerPage;
+            const commentsToShow = allComments.slice(0, end);
+            
+            const commentsList = document.getElementById('commentsList');
+            
+            if (commentsToShow.length === 0) {
+                commentsList.innerHTML = `
+                    <div class="text-center text-gray-500 py-8">
+                        <i class="fas fa-comment-dots text-3xl mb-3"></i>
+                        <p>Belum ada komentar. Jadilah yang pertama!</p>
+                    </div>
+                `;
+                document.getElementById('loadMoreBtn').classList.add('hidden');
+                return;
+            }
+            
+            let html = '';
+            commentsToShow.forEach(comment => {
+                const timeAgo = getTimeAgo(new Date(comment.timestamp));
+                html += `
+                    <div class="comment-box">
+                        <div class="comment-header">
+                            <span class="comment-author">
+                                <i class="fas fa-user-circle mr-2"></i>
+                                ${escapeHtml(comment.name || 'Anonim')}
+                            </span>
+                            <span class="comment-time">${timeAgo}</span>
+                        </div>
+                        <div class="comment-text">${escapeHtml(comment.text)}</div>
+                    </div>
+                `;
+            });
+            
+            commentsList.innerHTML = html;
+            
+            // Show/hide load more button
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            if (allComments.length > end) {
+                loadMoreBtn.classList.remove('hidden');
+            } else {
+                loadMoreBtn.classList.add('hidden');
+            }
+        }
+
+        // Submit comment to JSONBin
+        async function submitComment() {
+            const nameInput = document.getElementById('commentName');
+            const textInput = document.getElementById('commentText');
+            const statusDiv = document.getElementById('commentStatus');
+            
+            const name = nameInput.value.trim();
+            const text = textInput.value.trim();
+            
+            if (!text) {
+                showStatus('Komentar tidak boleh kosong!', 'error');
+                return;
+            }
+            
+            const deviceId = getDeviceFingerprint();
+            
+            const newComment = {
+                id: Date.now().toString(),
+                name: name || 'Anonim',
+                text: text,
+                timestamp: new Date().toISOString(),
+                deviceId: deviceId
+            };
+            
+            try {
+                // Add to local array
+                allComments.unshift(newComment);
+                
+                // Update JSONBin
+                const response = await fetch(JSONBIN_URL, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Master-Key': JSONBIN_API_KEY
+                    },
+                    body: JSON.stringify({ comments: allComments })
+                });
+                
+                if (!response.ok) throw new Error('Failed to save comment');
+                
+                // Clear form
+                textInput.value = '';
+                if (nameInput.value.trim() === '') {
+                    // Keep empty
+                }
+                
+                // Refresh display
+                displayComments(1);
+                updateCommentCount();
+                
+                showStatus('Komentar berhasil dikirim!', 'success');
+                
+            } catch (error) {
+                console.error('Error saving comment:', error);
+                showStatus('Gagal mengirim komentar. Silakan coba lagi.', 'error');
+                
+                // Remove from local array if failed
+                allComments.shift();
+            }
+        }
+
+        // Helper functions
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('commentStatus');
+            statusDiv.textContent = message;
+            statusDiv.className = `mt-4 text-center p-3 rounded-lg ${
+                type === 'success' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+            }`;
+            statusDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                statusDiv.classList.add('hidden');
+            }, 3000);
+        }
+
+        function escapeHtml(unsafe) {
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function getTimeAgo(date) {
+            const seconds = Math.floor((new Date() - date) / 1000);
+            
+            let interval = Math.floor(seconds / 31536000);
+            if (interval >= 1) return interval + " tahun lalu";
+            
+            interval = Math.floor(seconds / 2592000);
+            if (interval >= 1) return interval + " bulan lalu";
+            
+            interval = Math.floor(seconds / 86400);
+            if (interval >= 1) return interval + " hari lalu";
+            
+            interval = Math.floor(seconds / 3600);
+            if (interval >= 1) return interval + " jam lalu";
+            
+            interval = Math.floor(seconds / 60);
+            if (interval >= 1) return interval + " menit lalu";
+            
+            return "baru saja";
+        }
+
+        function updateCommentCount() {
+            document.getElementById('commentCount').textContent = allComments.length;
+        }
+
+        function loadMoreComments() {
+            currentPage++;
+            displayComments(currentPage);
+        }
+
+        // Preview modal functions
+        const modal = document.getElementById('previewModal');
+        const modalContent = document.getElementById('modalContent');
+        const closeModal = document.getElementById('closeModal');
+
+        closeModal.onclick = function() {
+            modal.classList.remove('active');
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.classList.remove('active');
+            }
+        }
+
+        function showLogoPreview(level) {
+            let content = '';
+            
+            if (level === 'simple') {
+                content = `
+                    <h3 class="text-2xl font-bold mb-4 text-primary">Simple Logo Design</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://via.placeholder.com/400x400/3B82F6/ffffff?text=Simple+Logo+1" class="w-full rounded-lg">
+                        <img src="https://via.placeholder.com/400x400/1E40AF/ffffff?text=Simple+Logo+2" class="w-full rounded-lg">
+                    </div>
+                    <p class="mt-4 text-gray-600">Contoh logo simple dengan bentuk dasar dan warna solid.</p>
+                `;
+            } else if (level === 'complex') {
+                content = `
+                    <h3 class="text-2xl font-bold mb-4 text-primary">Complex Logo Design</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://via.placeholder.com/400x400/10B981/ffffff?text=Complex+Logo+1" class="w-full rounded-lg">
+                        <img src="https://via.placeholder.com/400x400/8B5CF6/ffffff?text=Complex+Logo+2" class="w-full rounded-lg">
+                    </div>
+                    <p class="mt-4 text-gray-600">Logo dengan gradasi, bayangan, dan detail yang lebih kompleks.</p>
+                `;
+            } else if (level === 'expert') {
+                content = `
+                    <h3 class="text-2xl font-bold mb-4 text-primary">Expert Logo Design</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://via.placeholder.com/400x400/EC4899/ffffff?text=Expert+3D+Logo+1" class="w-full rounded-lg">
+                        <img src="https://via.placeholder.com/400x400/3B82F6/ffffff?text=Expert+3D+Logo+2" class="w-full rounded-lg">
+                    </div>
+                    <p class="mt-4 text-gray-600">Logo 3D dengan efek dimensional dan animasi.</p>
+                `;
+            }
+            
+            modalContent.innerHTML = content;
+            modal.classList.add('active');
+        }
+
+        function showPosterPreview() {
+            const content = `
+                <h3 class="text-2xl font-bold mb-4 text-primary">Poster Digital Typewriter</h3>
+                <img src="https://via.placeholder.com/800x400/3B82F6/ffffff?text=Typewriter+Poster+Design+Example" class="w-full rounded-lg mb-4">
+                <div class="grid grid-cols-2 gap-4 mt-4">
+                    <img src="https://via.placeholder.com/400x400/1E40AF/ffffff?text=Poster+1" class="rounded-lg">
+                    <img src="https://via.placeholder.com/400x400/10B981/ffffff?text=Poster+2" class="rounded-lg">
+                </div>
+                <p class="mt-4 text-gray-600">Koleksi poster dengan tema vintage dan efek mesin tik.</p>
+            `;
+            
+            modalContent.innerHTML = content;
+            modal.classList.add('active');
+        }
+
+        function showVideoPreview() {
+            const content = `
+                <h3 class="text-2xl font-bold mb-4 text-primary">Video Editing Showcase</h3>
+                <div class="relative" style="padding-bottom: 56.25%; height: 0; overflow: hidden;">
+                    <video controls style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Browser Anda tidak mendukung video.
+                    </video>
+                </div>
+                <div class="grid grid-cols-3 gap-4 mt-4">
+                    <img src="https://via.placeholder.com/300x200/3B82F6/ffffff?text=Scene+1" class="rounded-lg">
+                    <img src="https://via.placeholder.com/300x200/1E40AF/ffffff?text=Scene+2" class="rounded-lg">
+                    <img src="https://via.placeholder.com/300x200/10B981/ffffff?text=Scene+3" class="rounded-lg">
+                </div>
+                <p class="mt-4 text-gray-600">Contoh hasil editing video dengan berbagai efek transisi.</p>
+            `;
+            
+            modalContent.innerHTML = content;
+            modal.classList.add('active');
+        }
+
+        function show3DPreview() {
+            const content = `
+                <h3 class="text-2xl font-bold mb-4 text-primary">3D Object Collection</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://via.placeholder.com/400x400/3B82F6/ffffff?text=3D+Cube" class="rounded-lg">
+                    <img src="https://via.placeholder.com/400x400/1E40AF/ffffff?text=3D+Sphere" class="rounded-lg">
+                    <img src="https://via.placeholder.com/400x400/10B981/ffffff?text=3D+Model+1" class="rounded-lg">
+                    <img src="https://via.placeholder.com/400x400/8B5CF6/ffffff?text=3D+Model+2" class="rounded-lg">
+                </div>
+                <p class="mt-4 text-gray-600">Koleksi objek 3D yang dibuat dengan Nomad Sculpt dan Prisma 3D.</p>
+            `;
+            
+            modalContent.innerHTML = content;
+            modal.classList.add('active');
+        }
+
+        function showAppPreview(app) {
+            let content = '';
+            
+            switch(app) {
+                case 'canva':
+                    content = `
+                        <h3 class="text-2xl font-bold mb-4 text-primary">Canva Design Samples</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <img src="https://via.placeholder.com/400x400/3B82F6/ffffff?text=Canva+Design+1" class="rounded-lg">
+                            <img src="https://via.placeholder.com/400x400/1E40AF/ffffff?text=Canva+Design+2" class="rounded-lg">
+                            <img src="https://via.placeholder.com/400x400/10B981/ffffff?text=Canva+Design+3" class="rounded-lg">
+                            <img src="https://via.placeholder.com/400x400/8B5CF6/ffffff?text=Canva+Design+4" class="rounded-lg">
+                        </div>
+                    `;
+                    break;
+                    
+                case 'pixellab':
+                    content = `
+                        <h3 class="text-2xl font-bold mb-4 text-primary">PixelLab Text Effects</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <img src="https://via.placeholder.com/400x400/3B82F6/ffffff?text=3D+Text+Effect" class="rounded-lg">
+                            <img src="https://via.placeholder.com/400x400/1E40AF/ffffff?text=Neon+Effect" class="rounded-lg">
+                            <img src="https://via.placeholder.com/400x400/10B981/ffffff?text=Shadow+Effect" class="rounded-lg">
+                            <img src="https://via.placeholder.com/400x400/8B5CF6/ffffff?text=Gradient+Effect" class="rounded-lg">
+                        </div>
+                    `;
+                    break;
+                    
+                case 'ibispaint':
+                    content = `
+                        <h3 class="text-2xl font-bold mb-4 text-primary">Ibispaint X Artworks</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <img src="https://via.placeholder.com/400x400/3B82F6/ffffff?text=Digital+Painting+1" class="rounded-lg">
+                            <img src="https://via.placeholder.com/400x400/1E40AF/ffffff?text=Digital+Painting+2" class="rounded-lg">
+                            <img src="https://via.placeholder.com/400x400/10B981/ffffff?text=Character+Design" class="rounded-lg">
+                            <img src="https://via.placeholder.com/400x400/8B5CF6/ffffff?text=Landscape" class="rounded-lg">
+                        </div>
+                    `;
+                    break;
+                    
+                case 'nomad':
+                    content = `
+                        <h3 class="text-2xl font-bold mb-4 text-primary">Nomad Sculpt 3D Models</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <img src="https://via.placeholder.com/400x400/3B82F6/ffffff?text=3D+Character" class="rounded-lg">
+                            <img src="https://via.placeholder.com/400x400/1E40AF/ffffff?text=3D+Prop" class="rounded-lg">
+                            <img src="https://via.placeholder.com/400x400/10B981/ffffff?text=3D+Environment" class="rounded-lg">
+                            <img src="https://via.placeholder.com/400x400/8B5CF6/ffffff?text=3D+Abstract" class="rounded-lg">
+                        </div>
+                    `;
+                    break;
+                    
+                case 'prisma':
+                    content = `
+                        <h3 class="text-2xl font-bold mb-4 text-primary">Prisma 3D Animations</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <img src="https://via.placeholder.com/400x400/3B82F6/ffffff?text=3D+Animation+1" class="rounded-lg">
+                            <img src="https://via.placeholder.com/400x400/1E40AF/ffffff?text=3D+Animation+2" class="rounded-lg">
+                            <img src="https://via.placeholder.com/400x400/10B981/ffffff?text=3D+Model+1" class="rounded-lg">
+                            <img src="https://via.placeholder.com/400x400/8B5CF6/ffffff?text=3D+Model+2" class="rounded-lg">
+                        </div>
+                    `;
+                    break;
+            }
+            
+            modalContent.innerHTML = content;
+            modal.classList.add('active');
+        }
+
+        function runCode(id) {
+            // Function to run code - only used in coding sections
+            const output = document.getElementById(`output-${id}`);
+            if (output) {
+                output.style.backgroundColor = '#e8f0fe';
+                setTimeout(() => {
+                    output.style.backgroundColor = '';
+                }, 300);
+            }
+        }
+
+        // Interactive cube color change
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.cube-face')) {
+                const colors = ['#3B82F6', '#1E40AF', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                e.target.style.backgroundColor = randomColor;
+            }
+        });
+
+        // Define data at the beginning
+        const skillsData = [
+            { "name": "JavaScript", "percentage": 95, "type": "technical" },
+            { "name": "HTML", "percentage": 100, "type": "technical" },
+            { "name": "Node.js", "percentage": 85, "type": "technical" },
+            { "name": "UI/UX Design", "percentage": 80, "type": "technical" },
+            { "name": "Database Management", "percentage": 75, "type": "technical" },
+            { "name": "Communication", "percentage": 92, "type": "soft" },
+            { "name": "Leadership", "percentage": 88, "type": "soft" },
+            { "name": "Problem Solving", "percentage": 95, "type": "soft" },
+            { "name": "Teamwork", "percentage": 90, "type": "soft" },
+            { "name": "Public Speaking", "percentage": 90, "type": "soft" }
+        ];
+
+        const experienceData = [
+            {
+                "type": "work",
+                "title": "Senior Web Developer",
+                "company": "Tech Solutions Inc.",
+                "period": "2021 - Present",
+                "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+            },
+            {
+                "type": "work",
+                "title": "Frontend Developer",
+                "company": "Digital Creative Agency",
+                "period": "2019 - 2021",
+                "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+            },
+            {
+                "type": "organization",
+                "title": "Chairperson",
+                "company": "Developer Community Jakarta",
+                "period": "2020 - 2022",
+                "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+            },
+            {
+                "type": "organization",
+                "title": "Event Coordinator",
+                "company": "Tech Conference Indonesia",
+                "period": "2018 - 2020",
+                "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+            }
+        ];
+
+        const contactInfo = {
+            "email": "ibnu.atthahilla@example.com",
+            "phone": "+62 812 3456 7890",
+            "location": "Jakarta, Indonesia",
+            "social": [
+                { "platform": "LinkedIn", "icon": "fab fa-linkedin-in", "url": "#" },
+                { "platform": "GitHub", "icon": "fab fa-github", "url": "#" },
+                { "platform": "Instagram", "icon": "fab fa-instagram", "url": "#" },
+                { "platform": "Twitter", "icon": "fab fa-twitter", "url": "#" },
+                { "platform": "Facebook", "icon": "fab fa-facebook-f", "url": "#" }
+            ]
+        };
+
+        // Project data
+        const projectsData = [
+            {
+                title: "TokoVorie E-commerce",
+                description: "E-commerce platform with modern features",
+                url: "https://toko.xgtib.my.id",
+                status: "Live",
+                tags: ["React.js", "Node.js", "MongoDB", "Tailwind"],
+                previewType: "iframe"
+            },
+            {
+                title: "TaskFlow Manager",
+                description: "Project management web application",
+                url: "#",
+                status: "Featured",
+                tags: ["Vue.js", "Express.js", "PostgreSQL", "WebSocket"],
+                previewType: "placeholder"
+            },
+            {
+                title: "Portfolio Website",
+                description: "Personal portfolio & showcase",
+                url: "#",
+                status: "Open Source",
+                tags: ["HTML5", "Tailwind CSS", "JavaScript", "GSAP"],
+                previewType: "placeholder"
+            }
+        ];
+
+        // DOM Elements
+        const splashScreen = document.getElementById("splashScreen");
+        const mainContent = document.getElementById("mainContent");
+        const enterBtn = document.getElementById("enterBtn");
+        const navLinks = document.querySelectorAll(".nav-link");
+        const socialIcons = document.querySelectorAll(".social-icon");
+        const progressBars = document.querySelectorAll(".progress-bar");
+        const projectSidebar = document.getElementById("projectSidebar");
+        const projectOverlay = document.getElementById("projectOverlay");
+        const closeProjectBtn = document.getElementById("closeProjectBtn");
+        const desktopProjectBtn = document.getElementById("desktopProjectBtn");
+        const mobileProjectBtn = document.getElementById("mobileProjectBtn");
+        const heroProjectBtn = document.getElementById("heroProjectBtn");
+        const floatingProjectBtn = document.getElementById("floatingProjectBtn");
+
+        // Project Sidebar Functions
+        function openProjectSidebar() {
+            projectSidebar.classList.add("active");
+            projectOverlay.classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeProjectSidebar() {
+            projectSidebar.classList.remove("active");
+            projectOverlay.classList.remove("active");
+            document.body.style.overflow = "auto";
+        }
+
+        // Enter Portfolio Function
+        function enterPortfolio() {
+            // Add exit animation to splash screen
+            splashScreen.style.opacity = "0";
+            splashScreen.style.transform = "scale(1.1)";
+            
+            setTimeout(() => {
+                splashScreen.style.display = "none";
+                mainContent.classList.remove("hidden");
+                mainContent.style.opacity = "0";
+                mainContent.style.transition = "opacity 0.8s ease";
+                
+                setTimeout(() => {
+                    mainContent.style.opacity = "1";
+                    // Animate progress bars
+                    progressBars.forEach(bar => {
+                        const width = bar.style.width;
+                        bar.style.width = "0";
+                        setTimeout(() => {
+                            bar.style.width = width;
+                        }, 300);
+                    });
+                    
+                    // Update active nav on load
+                    updateActiveNav();
+                    
+                    // Load comments
+                    loadComments();
+                }, 100);
+            }, 800);
+        }
+
+        // Active Navigation Function
+        function updateActiveNav() {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        // Event Listeners
+        enterBtn.addEventListener("click", enterPortfolio);
+        
+        // Project sidebar events
+        desktopProjectBtn?.addEventListener("click", openProjectSidebar);
+        mobileProjectBtn?.addEventListener("click", openProjectSidebar);
+        heroProjectBtn?.addEventListener("click", openProjectSidebar);
+        floatingProjectBtn?.addEventListener("click", openProjectSidebar);
+        
+        closeProjectBtn.addEventListener("click", closeProjectSidebar);
+        projectOverlay.addEventListener("click", closeProjectSidebar);
+
+        // Smooth scrolling for navigation links
+        navLinks.forEach(link => {
+            link.addEventListener("click", function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute("href");
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: "smooth"
+                    });
+                    
+                    // Update active nav
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Social icon hover effects
+        socialIcons.forEach(icon => {
+            icon.addEventListener("mouseenter", function() {
+                this.style.transform = "scale(1.1)";
+            });
+            
+            icon.addEventListener("mouseleave", function() {
+                this.style.transform = "scale(1)";
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        // Observe animated elements
+        document.querySelectorAll(".animate-fade-in, .animate-slide-up, .animate-slide-in-left, .animate-slide-in-right").forEach(el => {
+            observer.observe(el);
+        });
+
+        // Initialize animations
+        document.addEventListener("DOMContentLoaded", () => {
+            // Set initial styles for animated elements
+            document.querySelectorAll(".animate-fade-in").forEach(el => {
+                el.style.opacity = "0";
+                el.style.transition = "opacity 0.8s ease";
+            });
+            
+            document.querySelectorAll(".animate-slide-up").forEach(el => {
+                el.style.opacity = "0";
+                el.style.transform = "translateY(30px)";
+                el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+            });
+            
+            document.querySelectorAll(".animate-slide-in-left").forEach(el => {
+                el.style.opacity = "0";
+                el.style.transform = "translateX(-30px)";
+                el.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+            });
+            
+            document.querySelectorAll(".animate-slide-in-right").forEach(el => {
+                el.style.opacity = "0";
+                el.style.transform = "translateX(30px)";
+                el.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+            });
+            
+            // Create floating shapes for splash screen
+            createFloatingShapes();
+            
+            // Initialize comments if main content is visible
+            if (!mainContent.classList.contains('hidden')) {
+                loadComments();
+            }
+        });
+
+        function createFloatingShapes() {
+            const splashScreen = document.getElementById('splashScreen');
+            const colors = ['rgba(59, 130, 246, 0.1)', 'rgba(30, 64, 175, 0.05)', 'rgba(16, 185, 129, 0.08)'];
+            
+            for (let i = 0; i < 8; i++) {
+                const shape = document.createElement('div');
+                const size = Math.random() * 60 + 20;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const delay = Math.random() * 2;
+                const duration = Math.random() * 3 + 3;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                shape.className = 'floating-shape';
+                shape.style.width = `${size}px`;
+                shape.style.height = `${size}px`;
+                shape.style.left = `${left}%`;
+                shape.style.top = `${top}%`;
+                shape.style.background = color;
+                shape.style.animation = `float ${duration}s ease-in-out infinite`;
+                shape.style.animationDelay = `${delay}s`;
+                
+                splashScreen.appendChild(shape);
+            }
+        }
+
+        // Scroll event for active navigation
+        window.addEventListener('scroll', updateActiveNav);
+
+        // Auto enter after 5 seconds
+        setTimeout(() => {
+            if (splashScreen.style.display !== 'none') {
+                enterPortfolio();
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
