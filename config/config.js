@@ -2,9 +2,9 @@
 // Konfigurasi global untuk semua halaman
 
 const CONFIG = {
-    SUPABASE_URL: 'https://your-project-id.supabase.co',
-    SUPABASE_ANON_KEY: 'your-anon-key-here',
-    APP_NAME: 'File2Link',
+    SUPABASE_URL: 'https://nrtbbooijermcglpzrcc.supabase.co',
+    SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ydGJib29pamVybWNnbHB6cmNjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIyNjEwNzcsImV4cCI6MjA4NzgzNzA3N30.eUMSdf4aDGVDevSyOnlGFry2S3tAMHQGK7PUTvp8edg',
+    APP_NAME: 'VorCloud',
     APP_VERSION: '1.0.0',
     
     // Storage buckets
